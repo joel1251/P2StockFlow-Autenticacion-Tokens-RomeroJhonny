@@ -1,0 +1,1 @@
+Observed: 2026-12-17T14:19:52.492Z HTTP Resource Credential 401 /api/state absent 401 /api/events absent 200 /api/state current access token 403 /api/events current access token 401 /api/state modified signature

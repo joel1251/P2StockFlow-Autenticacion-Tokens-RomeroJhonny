@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-12-18T23:08:30.069Z",
+  "classification": "Controlled local seeded session; NOT real Google, GitHub or Auth0 login",
+  "application": "Unmodified existing createApplication and real authorization middleware/business handler",
+  "productionChanges": false,
+  "providerConfigurationChanges": false,
+  "databaseWrites": false,
+  "subject": "test:evidence-reader",
+  "role": "consulta",
+  "fixtureURL": "http://127.0.0.1:22555",
+  "observedAt": "2026-12-18T23:07:28.788Z",
+  "observedRequests": [
+    {
+      "method": "GET",
+      "route": "/api/state",
+      "credential": "Valid local token for seeded reader",
+      "httpStatus": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/events",
+      "credential": "Same valid local token for seeded reader",
+      "httpStatus": 403,
+      "body": {
+        "status": 403,
+        "code": "FORBIDDEN",
+        "message": "La credencial no tiene permisos suficientes para esta operación.",
+        "requestId": "9b1cc7fb-ea8f-46ae-998f-1d6bdded2ee5",
+        "circuit": {
+          "name": "transporte",
+          "state": "CLOSED",
+          "failures": 0,
+          "limit": 3
+        },
+        "error": "La credencial no tiene permisos suficientes para esta operación."
+      }
+    }
+  ],
+  "sources": [
+    "034_network_controlled_reader_403_response.png",
+    "controlled-reader-http.ndjson"
+  ],
+  "observationMethod": "Live Edge Network Response plus the existing UI HTTP probe; no saved response replay"
+}

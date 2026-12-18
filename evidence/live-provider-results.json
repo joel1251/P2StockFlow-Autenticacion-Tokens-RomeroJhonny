@@ -1,0 +1,67 @@
+{
+  "recordedAt": "2026-12-17T14:29:39.663Z",
+  "google": {
+    "liveLogin": true,
+    "profileAndPhoto": true,
+    "inventory200": true,
+    "readonlyDiagnostics403": true,
+    "operatorResources": [
+      200,
+      200
+    ],
+    "missingAndModified401": true,
+    "naturalExpiry401": true,
+    "sameFreshBearerLogout": {
+      "before": 200,
+      "after": 401,
+      "sessionAuthenticated": false
+    }
+  },
+  "github": {
+    "liveLogin": true,
+    "profileAndEmail": true,
+    "callbackCorrection": "Added exact GitHub callback while retaining previous Google-path callback; no wildcards or key rotation.",
+    "userApprovedScopes": [
+      "read:user",
+      "user:email"
+    ],
+    "readonlyResources": [
+      200,
+      403
+    ],
+    "operatorResources": [
+      200,
+      200
+    ],
+    "sameFreshBearerLogout": {
+      "before": 200,
+      "after": 401,
+      "sessionAuthenticated": false
+    }
+  },
+  "auth0": {
+    "liveLogin": true,
+    "realTenantProfile": true,
+    "operatorResources": [
+      200,
+      200
+    ],
+    "realRS256ApiTokenInventoryStatus": 200,
+    "oidcRedirectLogout": true,
+    "afterLogoutWithoutBearer": [
+      401,
+      401
+    ],
+    "formerProviderTokenReplay": "Not recorded; stayed server-side. Controlled RS256 tests cover logout cutoff."
+  },
+  "configuration": {
+    "ownerSubjectsPrivatelyAllowlisted": 3,
+    "auth0Grant": "StockFlow web application user-delegated only; automatic test machine grant revoked."
+  },
+  "boundaries": {
+    "controlledTests": "55 automated cases, including provider doubles and a test RSA key; distinct from live-provider evidence.",
+    "postgres": "15 actual integration checks, seeded test sessions, exact business-data restoration.",
+    "reportGenerated": false,
+    "newRepositoryPublished": false
+  }
+}

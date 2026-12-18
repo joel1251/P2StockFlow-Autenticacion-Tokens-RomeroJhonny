@@ -1,0 +1,127 @@
+{
+  "executedAt": "2026-12-17T13:16:10.196Z",
+  "database": "stockflow_auth",
+  "port": 55434,
+  "providerAuthentication": "Seeded test sessions, not live provider logins",
+  "results": [
+    {
+      "name": "preserved personalized database",
+      "pass": true,
+      "actual": {
+        "products": 7,
+        "warehouses": 3,
+        "inventory": 18,
+        "orders": 5,
+        "units": 25
+      }
+    },
+    {
+      "name": "unauthenticated and static-token requests rejected",
+      "pass": true,
+      "actual": {
+        "status": 401
+      }
+    },
+    {
+      "name": "valid signed local token accesses two real resources",
+      "pass": true,
+      "actual": {
+        "inventory": 200,
+        "diagnostics": 200,
+        "database": "PostgreSQL 18"
+      }
+    },
+    {
+      "name": "insufficient privileges enforced by preserved backend",
+      "pass": true,
+      "actual": {
+        "read": 200,
+        "diagnostics": 403,
+        "write": 403
+      }
+    },
+    {
+      "name": "tampered and expired access tokens rejected",
+      "pass": true,
+      "actual": {
+        "modified": 401,
+        "expired": 401
+      }
+    },
+    {
+      "name": "PostgreSQL product create, update and soft deletion retained",
+      "pass": true,
+      "actual": {
+        "create": 200,
+        "update": 200,
+        "softDelete": 200
+      }
+    },
+    {
+      "name": "validation, missing resource and real unique constraint preserved",
+      "pass": true,
+      "actual": {
+        "invalid": 400,
+        "missing": 404,
+        "duplicate": 409
+      }
+    },
+    {
+      "name": "real transfer commits with the verified actor",
+      "pass": true,
+      "actual": {
+        "status": 200,
+        "ordersAdded": 1,
+        "unitsConserved": 25,
+        "actorVerified": true
+      }
+    },
+    {
+      "name": "real PostgreSQL rollback leaves rows unchanged",
+      "pass": true,
+      "actual": {
+        "status": 409,
+        "inventoryAndOrdersUnchanged": true
+      }
+    },
+    {
+      "name": "concurrent transactions preserve total stock",
+      "pass": true,
+      "actual": {
+        "statuses": [
+          200,
+          200
+        ],
+        "unitsConserved": 25,
+        "nonnegativeStock": true
+      }
+    },
+    {
+      "name": "real write limiter returns HTTP 429",
+      "pass": true,
+      "actual": {
+        "status": 429
+      }
+    },
+    {
+      "name": "external failure opens the circuit and recovery restores service",
+      "pass": true,
+      "actual": {
+        "open": 503,
+        "recovered": 200
+      }
+    },
+    {
+      "name": "logout invalidates an existing signed token",
+      "pass": true,
+      "actual": {
+        "logout": 302,
+        "subsequentAccess": 401
+      }
+    },
+    {
+      "name": "isolated database restored exactly after integration checks",
+      "pass": true
+    }
+  ]
+}

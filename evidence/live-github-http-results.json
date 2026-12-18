@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-12-17T14:20:19.605Z",
+  "source": "Real GitHub code exchange and profile API, then actual StockFlow resources",
+  "requests": [
+    {
+      "timestamp": "2026-12-17T14:19:10.319Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:10.409Z",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.443Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.460Z",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "github:150463191"
+    }
+  ]
+}

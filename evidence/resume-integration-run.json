@@ -1,0 +1,7 @@
+{
+  "finishedAt": "2026-12-18T22:06:44.6409582+00:00",
+  "startedAt": "2026-12-18T22:06:27.7340714+00:00",
+  "exitCode": 0,
+  "command": "npm run test:integration",
+  "providerAuthentication": "Seeded test sessions; real PostgreSQL and HTTP"
+}

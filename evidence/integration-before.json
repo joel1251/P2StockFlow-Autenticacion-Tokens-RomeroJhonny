@@ -1,0 +1,243 @@
+{
+  "products": [
+    {
+      "product_id": 1,
+      "product_name": "Laptop",
+      "sku": "SF-001",
+      "is_active": true
+    },
+    {
+      "product_id": 2,
+      "product_name": "Monitor",
+      "sku": "SF-002",
+      "is_active": true
+    },
+    {
+      "product_id": 3,
+      "product_name": "Teclado",
+      "sku": "SF-003",
+      "is_active": true
+    },
+    {
+      "product_id": 4,
+      "product_name": "Producto editado",
+      "sku": "TEST-1795272699000",
+      "is_active": false
+    },
+    {
+      "product_id": 5,
+      "product_name": "Mouse actualizado",
+      "sku": "DEMO-20261122",
+      "is_active": false
+    },
+    {
+      "product_id": 6,
+      "product_name": "Producto evidencia editado",
+      "sku": "EVIDENCIA-20261122",
+      "is_active": false
+    },
+    {
+      "product_id": 7,
+      "product_name": "Procesador Intel i9 Ultra",
+      "sku": "Componentes-Laptop",
+      "is_active": false
+    }
+  ],
+  "warehouses": [
+    {
+      "warehouse_id": 1,
+      "warehouse_name": "Bodega Central",
+      "city": "Santo Domingo"
+    },
+    {
+      "warehouse_id": 2,
+      "warehouse_name": "Bodega Norte",
+      "city": "Quito"
+    },
+    {
+      "warehouse_id": 3,
+      "warehouse_name": "Bodega Sur",
+      "city": "Guayaquil"
+    }
+  ],
+  "inventory": [
+    {
+      "inventory_id": 1,
+      "product_id": 1,
+      "warehouse_id": 1,
+      "quantity_in_stock": 9,
+      "last_updated": "2026-11-22T08:42:53.553353-05:00"
+    },
+    {
+      "inventory_id": 2,
+      "product_id": 1,
+      "warehouse_id": 2,
+      "quantity_in_stock": 3,
+      "last_updated": "2026-11-22T08:42:53.553353-05:00"
+    },
+    {
+      "inventory_id": 3,
+      "product_id": 1,
+      "warehouse_id": 3,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-21T09:42:27.884311-05:00"
+    },
+    {
+      "inventory_id": 4,
+      "product_id": 2,
+      "warehouse_id": 1,
+      "quantity_in_stock": 1,
+      "last_updated": "2026-11-22T08:44:23.861891-05:00"
+    },
+    {
+      "inventory_id": 5,
+      "product_id": 2,
+      "warehouse_id": 2,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-22T08:44:23.861891-05:00"
+    },
+    {
+      "inventory_id": 6,
+      "product_id": 2,
+      "warehouse_id": 3,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-21T09:42:27.884311-05:00"
+    },
+    {
+      "inventory_id": 7,
+      "product_id": 3,
+      "warehouse_id": 1,
+      "quantity_in_stock": 8,
+      "last_updated": "2026-11-21T09:42:27.884311-05:00"
+    },
+    {
+      "inventory_id": 8,
+      "product_id": 3,
+      "warehouse_id": 2,
+      "quantity_in_stock": 3,
+      "last_updated": "2026-11-21T09:42:27.884311-05:00"
+    },
+    {
+      "inventory_id": 9,
+      "product_id": 3,
+      "warehouse_id": 3,
+      "quantity_in_stock": 1,
+      "last_updated": "2026-11-21T09:42:27.884311-05:00"
+    },
+    {
+      "inventory_id": 10,
+      "product_id": 4,
+      "warehouse_id": 1,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-21T09:51:39.415664-05:00"
+    },
+    {
+      "inventory_id": 11,
+      "product_id": 4,
+      "warehouse_id": 2,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-21T09:51:39.415664-05:00"
+    },
+    {
+      "inventory_id": 12,
+      "product_id": 4,
+      "warehouse_id": 3,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-21T09:51:39.415664-05:00"
+    },
+    {
+      "inventory_id": 13,
+      "product_id": 5,
+      "warehouse_id": 1,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-22T08:41:39.542483-05:00"
+    },
+    {
+      "inventory_id": 14,
+      "product_id": 5,
+      "warehouse_id": 2,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-22T08:41:39.542483-05:00"
+    },
+    {
+      "inventory_id": 15,
+      "product_id": 5,
+      "warehouse_id": 3,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-22T08:41:39.542483-05:00"
+    },
+    {
+      "inventory_id": 16,
+      "product_id": 6,
+      "warehouse_id": 1,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-22T08:42:33.481545-05:00"
+    },
+    {
+      "inventory_id": 17,
+      "product_id": 6,
+      "warehouse_id": 2,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-22T08:42:33.481545-05:00"
+    },
+    {
+      "inventory_id": 18,
+      "product_id": 6,
+      "warehouse_id": 3,
+      "quantity_in_stock": 0,
+      "last_updated": "2026-11-22T08:42:33.481545-05:00"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": 1,
+      "product_id": 1,
+      "source_id": 1,
+      "destination_id": 2,
+      "quantity": 1,
+      "actor": "Jhonny Romero",
+      "order_date": "2026-11-21T09:51:40.232134-05:00",
+      "order_status": "CONFIRMADO"
+    },
+    {
+      "order_id": 3,
+      "product_id": 2,
+      "source_id": 1,
+      "destination_id": 2,
+      "quantity": 1,
+      "actor": "Cliente A",
+      "order_date": "2026-11-21T09:51:41.435497-05:00",
+      "order_status": "CONFIRMADO"
+    },
+    {
+      "order_id": 4,
+      "product_id": 1,
+      "source_id": 2,
+      "destination_id": 1,
+      "quantity": 1,
+      "actor": "Jhonny Romero",
+      "order_date": "2026-11-21T09:51:47.320452-05:00",
+      "order_status": "CONFIRMADO"
+    },
+    {
+      "order_id": 8,
+      "product_id": 1,
+      "source_id": 1,
+      "destination_id": 2,
+      "quantity": 1,
+      "actor": "Jhonny Romero",
+      "order_date": "2026-11-22T08:42:53.553353-05:00",
+      "order_status": "CONFIRMADO"
+    },
+    {
+      "order_id": 10,
+      "product_id": 2,
+      "source_id": 2,
+      "destination_id": 1,
+      "quantity": 1,
+      "actor": "Cliente B",
+      "order_date": "2026-11-22T08:44:23.861891-05:00",
+      "order_status": "CONFIRMADO"
+    }
+  ]
+}

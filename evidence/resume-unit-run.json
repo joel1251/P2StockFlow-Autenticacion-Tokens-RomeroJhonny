@@ -1,0 +1,7 @@
+{
+  "command": "npm test",
+  "finishedAt": "2026-12-18T22:06:32.8367952+00:00",
+  "providerAuthentication": "Controlled provider responses; not live provider logins",
+  "exitCode": 0,
+  "startedAt": "2026-12-18T22:06:27.7340822+00:00"
+}

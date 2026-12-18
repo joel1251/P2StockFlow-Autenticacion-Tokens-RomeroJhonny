@@ -1,0 +1,19 @@
+{
+  "reviewedAt": "2026-12-18T23:24:40.027967+00:00",
+  "publishedCommitCandidate": "bfe08d902f6fab0a1649d566f2118a97cd9294d2",
+  "commits": 1,
+  "historyBlobsScanned": 56,
+  "trackedFiles": 56,
+  "privateValuesChecked": 7,
+  "secretFindings": [],
+  "forbiddenPaths": [],
+  "worktreeClean": true,
+  "imagesIncluded": false,
+  "academicDocumentsIncluded": false,
+  "originalHistoryImported": false,
+  "tests": {
+    "unit": "55/55 on this publication copy",
+    "database": "Previously verified15/15; production/application code and SQL unchanged"
+  },
+  "fixtureChange": "Only inherited redaction-test connection credentials replaced with synthetic data"
+}

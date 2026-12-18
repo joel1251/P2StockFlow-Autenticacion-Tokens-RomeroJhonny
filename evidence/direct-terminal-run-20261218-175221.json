@@ -1,0 +1,10 @@
+﻿{
+    "finishedAt":  "2026-12-18T22:52:43.6412761+00:00",
+    "integrationPassed":  15,
+    "startedAt":  "2026-12-18T22:52:21.4994427+00:00",
+    "integrationExit":  0,
+    "classification":  "New direct terminal execution; controlled provider identities; real PostgreSQL",
+    "unitOutput":  "direct-terminal-unit-20261218-175221.txt",
+    "unitExit":  0,
+    "integrationOutput":  "direct-terminal-integration-20261218-175221.txt"
+}

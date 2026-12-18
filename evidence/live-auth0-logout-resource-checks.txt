@@ -1,0 +1,1 @@
+Observed: 2026-12-17T14:23:46.183Z HTTP Resource Credential 401 /api/state absent 401 /api/events absent

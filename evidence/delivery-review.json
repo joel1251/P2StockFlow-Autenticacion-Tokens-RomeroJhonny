@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-18T22:16:29.225Z",
+  "candidate": "delivery/StockFlow_Token_Authentication_Romero_Jhonny_20261218t221450788z",
+  "replica": "runtime/reproduction_20261218t221450788z",
+  "freshDatabase": "stockflow_auth_repro_20261218t221450788z",
+  "port": 55434,
+  "sourceOnlyFiles": 87,
+  "secretFindings": 0,
+  "envCopied": false,
+  "nodeModulesInDelivery": false,
+  "physicalDatabaseInDelivery": false,
+  "allCopiedHashesMatched": true,
+  "unitTests": "55/55",
+  "postgresqlChecks": "15/15",
+  "exactBusinessRowsRestored": true,
+  "providerAuthentication": "Seeded test sessions and controlled provider tests; real-provider logins documented separately",
+  "publication": "Not performed; no ZIP uploaded"
+}

@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-12-18T22:20:43.678Z",
+  "application": "StockFlow Token Authentication Analysis",
+  "unit": {
+    "pass": 55,
+    "fail": 0,
+    "source": "resume-unit-tests.txt"
+  },
+  "postgresql": {
+    "pass": 15,
+    "fail": 0,
+    "source": "postgres-integration.json"
+  },
+  "reproduction": {
+    "unit": "55/55",
+    "postgresql": "15/15",
+    "freshDatabase": "stockflow_auth_repro_20261218t221450788z",
+    "sourceOnlyFiles": 94,
+    "applicationHashesMatched": true,
+    "source": "delivery-review.json"
+  },
+  "captures": {
+    "originals": 24,
+    "selected": 23,
+    "allHashesMatch": true,
+    "excluded": "002",
+    "historicalFailure": "005"
+  },
+  "gitSecretReview": {
+    "textFiles": 131,
+    "historyBlobs": 83,
+    "findings": 0
+  },
+  "http": [
+    {
+      "route": "/health",
+      "status": 200
+    },
+    {
+      "route": "/.env",
+      "status": 404
+    },
+    {
+      "route": "/.git/config",
+      "status": 404
+    },
+    {
+      "route": "/api/state",
+      "status": 401
+    },
+    {
+      "route": "/api/events",
+      "status": 401
+    }
+  ],
+  "providers": {
+    "Google": "Real current sign-in reused for JWT inspection; historical tests preserved",
+    "GitHub": "Real17December evidence preserved; not repeated",
+    "Auth0": "Real17December OIDC/RS256 evidence preserved; not repeated"
+  },
+  "reportGenerated": false,
+  "repositoryPublished": false,
+  "zipUploaded": false,
+  "pending": [
+    "Working assignment repository publication",
+    "Institutional English PDF and personal conclusions; report not requested in this phase"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "recordedAt": "2026-12-17T14:09:39.803Z",
+  "source": "Real Google session; fresh bearer returns 200, same bearer returns 401 immediately after logout; /api/me confirms authenticated=false.",
+  "requests": [
+    {
+      "timestamp": "2026-12-17T14:09:09.102Z",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.176Z",
+      "method": "GET",
+      "route": "/stockflow.css",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.179Z",
+      "method": "GET",
+      "route": "/stockflow.js",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.186Z",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.249Z",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.473Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.504Z",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:15.920Z",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.107Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.119Z",
+      "method": "POST",
+      "route": "/auth/logout",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.131Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.138Z",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    }
+  ]
+}

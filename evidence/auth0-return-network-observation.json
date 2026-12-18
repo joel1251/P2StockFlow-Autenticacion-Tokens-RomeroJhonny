@@ -1,0 +1,64 @@
+{
+  "recordedAt": "2026-12-18T23:09:30.774469+00:00",
+  "identityType": "Real institutional Google identity authenticated through Auth0; NOT a seeded test identity",
+  "role": "operador",
+  "capture032RequestId": "5827d18b-8903-4495-bb6d-9bbe5db176e3",
+  "capture033RequestId": "b696b31b-3c62-43bf-b153-acd25533013e",
+  "externalConsent": "Completed by the user before this continuation",
+  "route": "/api/auth0/state",
+  "httpStatus": 200,
+  "networkBodyShown": "Personalized products; same requestId in UI and Network",
+  "secretsExposed": false,
+  "actualCorroboratingLogRows": [
+    {
+      "@timestamp": "2026-12-18T23:03:43.711Z",
+      "event": "solicitud.recibida",
+      "requestId": "5827d18b-8903-4495-bb6d-9bbe5db176e3",
+      "method": "GET",
+      "route": "/api/state"
+    },
+    {
+      "@timestamp": "2026-12-18T23:03:43.920Z",
+      "event": "solicitud.completada",
+      "requestId": "5827d18b-8903-4495-bb6d-9bbe5db176e3",
+      "method": "GET",
+      "route": "/api/state",
+      "statusCode": 200,
+      "durationMs": 209
+    },
+    {
+      "@timestamp": "2026-12-18T23:03:43.922Z",
+      "event": "authentication.http",
+      "requestId": "5827d18b-8903-4495-bb6d-9bbe5db176e3",
+      "method": "GET",
+      "route": "/api/auth0/state",
+      "statusCode": 200,
+      "durationMs": 449
+    },
+    {
+      "@timestamp": "2026-12-18T23:05:11.743Z",
+      "event": "solicitud.recibida",
+      "requestId": "b696b31b-3c62-43bf-b153-acd25533013e",
+      "method": "GET",
+      "route": "/api/state"
+    },
+    {
+      "@timestamp": "2026-12-18T23:05:11.898Z",
+      "event": "solicitud.completada",
+      "requestId": "b696b31b-3c62-43bf-b153-acd25533013e",
+      "method": "GET",
+      "route": "/api/state",
+      "statusCode": 200,
+      "durationMs": 155
+    },
+    {
+      "@timestamp": "2026-12-18T23:05:11.900Z",
+      "event": "authentication.http",
+      "requestId": "b696b31b-3c62-43bf-b153-acd25533013e",
+      "method": "GET",
+      "route": "/api/auth0/state",
+      "statusCode": 200,
+      "durationMs": 163
+    }
+  ]
+}

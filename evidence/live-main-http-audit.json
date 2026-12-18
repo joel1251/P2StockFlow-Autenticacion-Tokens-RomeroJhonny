@@ -1,0 +1,103 @@
+{
+  "recordedAt": "2026-12-17T13:59:37.802Z",
+  "requests": [
+    {
+      "timestamp": "2026-12-17T13:58:31.360Z",
+      "method": "GET",
+      "route": "/auth/google/login",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.059Z",
+      "method": "GET",
+      "route": "/auth/google/callback",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.103Z",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.300Z",
+      "method": "GET",
+      "route": "/stockflow.css",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.307Z",
+      "method": "GET",
+      "route": "/stockflow.js",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.467Z",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.685Z",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.968Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.993Z",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.488Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.501Z",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.776Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.795Z",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.815Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    }
+  ]
+}

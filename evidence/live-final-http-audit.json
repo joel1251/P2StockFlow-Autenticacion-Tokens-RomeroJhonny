@@ -1,0 +1,1023 @@
+{
+  "recordedAt": "2026-12-17T14:29:39.653Z",
+  "source": "Actual main application requests; unit-test and isolated integration log destinations are separate.",
+  "requests": [
+    {
+      "timestamp": "2026-12-17T13:44:33.922Z",
+      "event": "solicitud.completada",
+      "requestId": "65051231-bdc4-4edd-a482-f3c4f2963766",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:44:33.975Z",
+      "event": "solicitud.fallida",
+      "requestId": "8808495d-5fd9-4df6-87d4-8ee9134a9478",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:49:55.009Z",
+      "event": "solicitud.completada",
+      "requestId": "fe432ad6-21f0-41a9-b785-e48dbd4f052c",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:49:55.069Z",
+      "event": "solicitud.fallida",
+      "requestId": "1ba96968-4918-426f-be81-917baea489ac",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:50:08.610Z",
+      "event": "solicitud.completada",
+      "requestId": "e4dc2435-a040-4c27-b8f9-2647f78e4f8b",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:58:31.360Z",
+      "event": "authentication.http",
+      "requestId": "5f6975f4-fe7e-41f6-b0ce-d09a6c9e47f0",
+      "method": "GET",
+      "route": "/auth/google/login",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.059Z",
+      "event": "authentication.http",
+      "requestId": "a748feac-9365-49b6-a09d-b2094402d440",
+      "method": "GET",
+      "route": "/auth/google/callback",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.103Z",
+      "event": "authentication.http",
+      "requestId": "04c441cd-4744-4834-a4c3-c4ed276508fe",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.300Z",
+      "event": "authentication.http",
+      "requestId": "4b2d40ad-afc7-41b9-ac1c-c2fbe5fd74f4",
+      "method": "GET",
+      "route": "/stockflow.css",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.307Z",
+      "event": "authentication.http",
+      "requestId": "e1dc204a-9cc5-46dc-9cd3-72412fbf4e6b",
+      "method": "GET",
+      "route": "/stockflow.js",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.467Z",
+      "event": "authentication.http",
+      "requestId": "179ecd0c-5493-494b-9d27-0f2f9b26d4d6",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.685Z",
+      "event": "authentication.http",
+      "requestId": "2761debd-34ad-4ef9-9d23-e86d25c2587e",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.964Z",
+      "event": "solicitud.completada",
+      "requestId": "bce18c6e-d124-4358-a035-9fec6822a1ba",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.968Z",
+      "event": "authentication.http",
+      "requestId": "bce18c6e-d124-4358-a035-9fec6822a1ba",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.990Z",
+      "event": "solicitud.completada",
+      "requestId": "8ad685e7-f7f6-415c-b34c-d55a7e617fad",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:58:48.993Z",
+      "event": "authentication.http",
+      "requestId": "8ad685e7-f7f6-415c-b34c-d55a7e617fad",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.488Z",
+      "event": "authentication.http",
+      "requestId": "07863941-9b84-4846-a25f-53aaaca15149",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.501Z",
+      "event": "authentication.http",
+      "requestId": "aff7efd7-54e7-4a4c-9014-95843ae73e32",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.773Z",
+      "event": "solicitud.completada",
+      "requestId": "cba048f6-6779-4c48-a5c8-4d251d17d2a7",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.776Z",
+      "event": "authentication.http",
+      "requestId": "cba048f6-6779-4c48-a5c8-4d251d17d2a7",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.792Z",
+      "event": "solicitud.completada",
+      "requestId": "16dbabe4-9ca0-4c74-be21-34988f5ebf4f",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.795Z",
+      "event": "authentication.http",
+      "requestId": "16dbabe4-9ca0-4c74-be21-34988f5ebf4f",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:59:04.815Z",
+      "event": "authentication.http",
+      "requestId": "e909e7d9-da1e-4511-a662-eaaa18253dcb",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.375Z",
+      "event": "authentication.http",
+      "requestId": "20de36dd-e361-4e2c-8ba7-7878c9bf196f",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.391Z",
+      "event": "authentication.http",
+      "requestId": "0ce18e0c-f799-466e-bf04-893629d9ccc7",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.401Z",
+      "event": "authentication.http",
+      "requestId": "83221202-cbe7-4ee4-969b-a40d4900b8cc",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.417Z",
+      "event": "authentication.http",
+      "requestId": "cb3b0c65-4b5b-4f25-b31e-fe6e94b737d9",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.443Z",
+      "event": "authentication.http",
+      "requestId": "0ffc76a1-06aa-4968-8edb-26a07f34958a",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.102Z",
+      "event": "authentication.http",
+      "requestId": "c4b16747-dfae-4c4a-97e2-5ce0a1f16fe6",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.176Z",
+      "event": "authentication.http",
+      "requestId": "fcf07502-6dc1-4398-aad4-bbf7039feeb1",
+      "method": "GET",
+      "route": "/stockflow.css",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.179Z",
+      "event": "authentication.http",
+      "requestId": "1c413570-fd4f-4347-b550-4ef06fc927cd",
+      "method": "GET",
+      "route": "/stockflow.js",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.186Z",
+      "event": "authentication.http",
+      "requestId": "0aaee7b3-dbba-4f8d-800f-c70164d57d5c",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.249Z",
+      "event": "authentication.http",
+      "requestId": "f5b7f6e5-c05f-4420-9b58-63d127b6de37",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.471Z",
+      "event": "solicitud.completada",
+      "requestId": "098331a2-2eaa-4452-b58a-97389b92f1f9",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.473Z",
+      "event": "authentication.http",
+      "requestId": "098331a2-2eaa-4452-b58a-97389b92f1f9",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.502Z",
+      "event": "solicitud.completada",
+      "requestId": "08685ce1-a7b4-4c4a-9179-0d806767a0bf",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:09.504Z",
+      "event": "authentication.http",
+      "requestId": "08685ce1-a7b4-4c4a-9179-0d806767a0bf",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:15.920Z",
+      "event": "authentication.http",
+      "requestId": "4ba4c85d-4500-443a-84fe-cea649a93b04",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.105Z",
+      "event": "solicitud.completada",
+      "requestId": "b4308789-2e26-4d62-b3ac-c519638fffb8",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.107Z",
+      "event": "authentication.http",
+      "requestId": "b4308789-2e26-4d62-b3ac-c519638fffb8",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.119Z",
+      "event": "authentication.http",
+      "requestId": "ba6dd9b7-45e3-4bc0-9b72-fb06bb26b9bf",
+      "method": "POST",
+      "route": "/auth/logout",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.131Z",
+      "event": "authentication.http",
+      "requestId": "7ffa5e55-7da0-4998-af23-afb345b5e138",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:09:16.138Z",
+      "event": "authentication.http",
+      "requestId": "61504775-d403-4193-95d4-6c21647b616e",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:18:53.995Z",
+      "event": "authentication.http",
+      "requestId": "cd9c3ed1-4dfc-461a-bc26-c4cbd02b445f",
+      "method": "GET",
+      "route": "/auth/github/login",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:09.698Z",
+      "event": "authentication.http",
+      "requestId": "b57c5a67-5125-405c-a535-f5d7eae8e4ca",
+      "method": "GET",
+      "route": "/auth/github/callback",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:09.719Z",
+      "event": "authentication.http",
+      "requestId": "6b555c40-968a-4a5c-b082-33e85d7b8a54",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:09.814Z",
+      "event": "authentication.http",
+      "requestId": "83a81a2a-c784-407d-b281-82294595e3a3",
+      "method": "GET",
+      "route": "/stockflow.css",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:09.816Z",
+      "event": "authentication.http",
+      "requestId": "4b4a1f31-1ca3-4f3b-bb04-2544ae6f932b",
+      "method": "GET",
+      "route": "/stockflow.js",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:09.920Z",
+      "event": "authentication.http",
+      "requestId": "42ce8435-d724-4aa5-bbeb-2c86397cb687",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:10.028Z",
+      "event": "authentication.http",
+      "requestId": "adc428bd-4615-4dea-b8a1-f07e81476138",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:10.319Z",
+      "event": "solicitud.completada",
+      "requestId": "c83cfb11-f3d2-4aa0-9533-4dfc50e66898",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:10.320Z",
+      "event": "authentication.http",
+      "requestId": "c83cfb11-f3d2-4aa0-9533-4dfc50e66898",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:10.409Z",
+      "event": "solicitud.fallida",
+      "requestId": "ac43087d-e08c-42a2-9db8-82509dead256",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:10.412Z",
+      "event": "authentication.http",
+      "requestId": "ac43087d-e08c-42a2-9db8-82509dead256",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.257Z",
+      "event": "authentication.http",
+      "requestId": "aae574bd-c740-40bd-85e9-a035c21c4daf",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.273Z",
+      "event": "authentication.http",
+      "requestId": "2029f1a3-77ed-4378-8323-78d085d6dc73",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.443Z",
+      "event": "solicitud.completada",
+      "requestId": "edef9825-e49b-466b-90b8-521df2450146",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.445Z",
+      "event": "authentication.http",
+      "requestId": "edef9825-e49b-466b-90b8-521df2450146",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.460Z",
+      "event": "solicitud.fallida",
+      "requestId": "f37d7561-d841-4e92-b608-0dee475eeb99",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.461Z",
+      "event": "authentication.http",
+      "requestId": "f37d7561-d841-4e92-b608-0dee475eeb99",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:19:52.490Z",
+      "event": "authentication.http",
+      "requestId": "1fff77e4-d2bc-426b-a2ee-1407a6fcef29",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:20:25.225Z",
+      "event": "authentication.http",
+      "requestId": "db461fa7-213e-432f-aa71-e52ce12851f8",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:20:25.405Z",
+      "event": "solicitud.completada",
+      "requestId": "4ee86736-85e8-48ed-8242-da0fc1757fd1",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:20:25.406Z",
+      "event": "authentication.http",
+      "requestId": "4ee86736-85e8-48ed-8242-da0fc1757fd1",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:20:25.413Z",
+      "event": "authentication.http",
+      "requestId": "08d60af9-eeda-46d6-ada9-ef2984e1a288",
+      "method": "POST",
+      "route": "/auth/logout",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:20:25.423Z",
+      "event": "authentication.http",
+      "requestId": "5efc2dc4-4a30-428b-a9ab-581a1671cff3",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:20:25.430Z",
+      "event": "authentication.http",
+      "requestId": "4a7b3794-b170-415d-a22a-b23882c739c3",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:04.919Z",
+      "event": "authentication.http",
+      "requestId": "7b160d29-74f6-44b9-a5fe-6038bd9101ee",
+      "method": "GET",
+      "route": "/auth/github/login",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:04.958Z",
+      "event": "authentication.http",
+      "requestId": "661cef62-742f-40ea-b590-f19cc711e169",
+      "method": "GET",
+      "route": "/auth/github/login",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.211Z",
+      "event": "authentication.http",
+      "requestId": "18e60262-2629-4033-b52a-2c9550fa36a5",
+      "method": "GET",
+      "route": "/auth/github/callback",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.256Z",
+      "event": "authentication.http",
+      "requestId": "534f8daf-0551-45f2-80f3-8623404a8be8",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.371Z",
+      "event": "authentication.http",
+      "requestId": "210b5ea8-69e7-40dd-9060-166ac60040cb",
+      "method": "GET",
+      "route": "/stockflow.css",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.374Z",
+      "event": "authentication.http",
+      "requestId": "2ed33124-2efb-4d94-be1e-494dd3178fc5",
+      "method": "GET",
+      "route": "/stockflow.js",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.385Z",
+      "event": "authentication.http",
+      "requestId": "4d0d7caa-c5cf-4192-be4e-cb986ce4e856",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.480Z",
+      "event": "authentication.http",
+      "requestId": "f5561805-d5d3-4102-86c3-ba6fd19c8a28",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.678Z",
+      "event": "solicitud.completada",
+      "requestId": "9e5733f4-ddc8-480c-9043-6ffa4c261c7a",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.679Z",
+      "event": "authentication.http",
+      "requestId": "9e5733f4-ddc8-480c-9043-6ffa4c261c7a",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.704Z",
+      "event": "solicitud.completada",
+      "requestId": "50b0fa95-0c73-403f-a890-c84afcfee2dc",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:21:07.707Z",
+      "event": "authentication.http",
+      "requestId": "50b0fa95-0c73-403f-a890-c84afcfee2dc",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:21:16.838Z",
+      "event": "authentication.http",
+      "requestId": "a2609183-a7e7-42d9-8d8f-d8a126dea433",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:16.859Z",
+      "event": "authentication.http",
+      "requestId": "18fafd22-493b-436c-96fa-cdce6eb38d2e",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:21:17.185Z",
+      "event": "solicitud.completada",
+      "requestId": "8002a255-f067-45e8-a712-a167387f58ae",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:21:17.190Z",
+      "event": "authentication.http",
+      "requestId": "8002a255-f067-45e8-a712-a167387f58ae",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:21:17.206Z",
+      "event": "solicitud.completada",
+      "requestId": "bc15bdcd-7d0c-442d-a119-76496f580dc7",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:21:17.208Z",
+      "event": "authentication.http",
+      "requestId": "bc15bdcd-7d0c-442d-a119-76496f580dc7",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "github:150463191"
+    },
+    {
+      "timestamp": "2026-12-17T14:21:17.241Z",
+      "event": "authentication.http",
+      "requestId": "352828df-c8dd-48c9-b0ba-0933b3acfb88",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:03.244Z",
+      "event": "authentication.http",
+      "requestId": "82cad72b-abf9-45c1-a11e-4a8a35d0a779",
+      "method": "GET",
+      "route": "/auth/auth0/login",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:31.577Z",
+      "event": "authentication.http",
+      "requestId": "cdfcd584-f7c0-482e-82b7-0c60d637a5e0",
+      "method": "GET",
+      "route": "/auth/auth0/callback",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:31.627Z",
+      "event": "authentication.http",
+      "requestId": "020f0124-ce9c-4535-9a97-a06c5a7a9c97",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:31.740Z",
+      "event": "authentication.http",
+      "requestId": "84507c42-7333-4dde-b664-257b80b9efd6",
+      "method": "GET",
+      "route": "/stockflow.css",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:31.743Z",
+      "event": "authentication.http",
+      "requestId": "e19e7775-6a29-41ea-ab03-3923ca82d932",
+      "method": "GET",
+      "route": "/stockflow.js",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:31.832Z",
+      "event": "authentication.http",
+      "requestId": "77a3adb9-423c-4a11-8703-c817b54aab28",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:31.924Z",
+      "event": "authentication.http",
+      "requestId": "864286dc-1464-4ef2-8de8-9c0a3e7d1d90",
+      "method": "POST",
+      "route": "/api/token",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:32.196Z",
+      "event": "solicitud.completada",
+      "requestId": "860d9746-c64d-4804-ab39-7d7c7f104d48",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:32.198Z",
+      "event": "authentication.http",
+      "requestId": "860d9746-c64d-4804-ab39-7d7c7f104d48",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:32.211Z",
+      "event": "solicitud.completada",
+      "requestId": "ff5ee20e-7127-4bdc-b8e2-7d3b04834f29",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:32.212Z",
+      "event": "authentication.http",
+      "requestId": "ff5ee20e-7127-4bdc-b8e2-7d3b04834f29",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:38.808Z",
+      "event": "authentication.http",
+      "requestId": "3f63c9fb-1cec-4e44-8720-15e12a4ca0dd",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:38.859Z",
+      "event": "authentication.http",
+      "requestId": "60a6c067-adf6-4f99-9f65-7e6f04b3b918",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:39.066Z",
+      "event": "solicitud.completada",
+      "requestId": "b6cd5cf3-6146-474f-913d-a7f564ea1ad7",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:39.069Z",
+      "event": "authentication.http",
+      "requestId": "b6cd5cf3-6146-474f-913d-a7f564ea1ad7",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:39.087Z",
+      "event": "solicitud.completada",
+      "requestId": "4fe29598-70a4-48fd-add4-2bdc2435af21",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:39.089Z",
+      "event": "authentication.http",
+      "requestId": "4fe29598-70a4-48fd-add4-2bdc2435af21",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:39.102Z",
+      "event": "authentication.http",
+      "requestId": "04aab8e1-aa9a-4ecf-bd7f-10833aa86d35",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:22:58.205Z",
+      "event": "solicitud.completada",
+      "requestId": "ab0c5318-6424-4bb6-a8a2-108062b9a701",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:22:58.209Z",
+      "event": "authentication.http",
+      "requestId": "ab0c5318-6424-4bb6-a8a2-108062b9a701",
+      "method": "GET",
+      "route": "/api/auth0/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T14:23:40.975Z",
+      "event": "authentication.http",
+      "requestId": "751cac88-6d0a-4bfd-9ad2-24c4a6f8fed5",
+      "method": "POST",
+      "route": "/auth/logout",
+      "status": 302,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:23:41.214Z",
+      "event": "authentication.http",
+      "requestId": "00d394e7-4115-4b36-a226-3c646a01a190",
+      "method": "GET",
+      "route": "/",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:23:41.312Z",
+      "event": "authentication.http",
+      "requestId": "00bb8155-0c2a-485d-bdc9-d1ac416c9a76",
+      "method": "GET",
+      "route": "/stockflow.css",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:23:41.316Z",
+      "event": "authentication.http",
+      "requestId": "455a8fc1-5e3f-485c-97c4-b94c68110477",
+      "method": "GET",
+      "route": "/stockflow.js",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:23:41.324Z",
+      "event": "authentication.http",
+      "requestId": "0178569c-2d36-4b79-a2c6-4d2fdedc0af5",
+      "method": "GET",
+      "route": "/api/me",
+      "status": 200,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:23:46.164Z",
+      "event": "authentication.http",
+      "requestId": "091aace7-25d0-4e87-8839-f97960b68b27",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 401,
+      "subject": null
+    },
+    {
+      "timestamp": "2026-12-17T14:23:46.180Z",
+      "event": "authentication.http",
+      "requestId": "a617c0b6-4d8a-43e3-938d-614d415e66be",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 401,
+      "subject": null
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Observed: 2026-12-17T14:09:16.141Z HTTP 200 /api/state before logout HTTP 401 /api/state after logout, same previously issued token Server session authenticated: false

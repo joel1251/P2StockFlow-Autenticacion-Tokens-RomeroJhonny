@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-17T14:30:32.388Z",
+  "counts": {
+    "products": 7,
+    "warehouses": 3,
+    "inventory": 18,
+    "orders": 5,
+    "units": 25
+  },
+  "exactBusinessRowsMatchRestoredSnapshot": true,
+  "http": [
+    {
+      "route": "/health",
+      "status": 200
+    },
+    {
+      "route": "/.env",
+      "status": 404
+    },
+    {
+      "route": "/.git/config",
+      "status": 404
+    },
+    {
+      "route": "/api/state",
+      "status": 401
+    },
+    {
+      "route": "/api/events",
+      "status": 401
+    }
+  ],
+  "unitTests": {
+    "pass": 55,
+    "fail": 0,
+    "source": "automated-tests-live-checkpoint.txt"
+  },
+  "integration": {
+    "pass": 15,
+    "fail": 0,
+    "source": "postgres-integration.json"
+  },
+  "realProviders": [
+    "Google",
+    "GitHub",
+    "Auth0"
+  ]
+}

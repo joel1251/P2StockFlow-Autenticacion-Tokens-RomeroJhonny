@@ -1,0 +1,39 @@
+{
+  "copies": [
+    {
+      "original": "evidence/automated-tests-live-checkpoint.txt",
+      "readableCopy": "evidence/readable/automated-tests-live-checkpoint.txt",
+      "originalSHA256": "f76c6e5cf5ba821adb8fe4d98c1e17cd74b15cdc695ccd6b78314fa3349130e7",
+      "readableSHA256": "7b01d02acc75b43b8ffb711093de98ada94d29b646ff64fa2a648c1bc35525fe",
+      "conversion": "UTF16 original retained; same text encoded as UTF8 for GitHub display."
+    },
+    {
+      "original": "evidence/direct-terminal-integration-20261218-175221.txt",
+      "readableCopy": "evidence/readable/direct-terminal-integration-20261218-175221.txt",
+      "originalSHA256": "cbee297d5b1a7042e92828975f43049e097441c381a3ddc61c0007f892e1d70e",
+      "readableSHA256": "20b8f9d4f0f26cb18558308f12ab2c56b4648c43a397da50374b11c1c809f739",
+      "conversion": "UTF16 original retained; same text encoded as UTF8 for GitHub display."
+    },
+    {
+      "original": "evidence/direct-terminal-integration-20261218-181419.txt",
+      "readableCopy": "evidence/readable/direct-terminal-integration-20261218-181419.txt",
+      "originalSHA256": "6f7425960a89114f18538376c9557cac1ddb4154c2c2a321c8afd0da665866de",
+      "readableSHA256": "f4973836a09c121ff40b9ba1c48f9206d039304faf8e74688d96aebb45fe0fab",
+      "conversion": "UTF16 original retained; same text encoded as UTF8 for GitHub display."
+    },
+    {
+      "original": "evidence/direct-terminal-unit-20261218-175221.txt",
+      "readableCopy": "evidence/readable/direct-terminal-unit-20261218-175221.txt",
+      "originalSHA256": "cb565e7ceb1e2f40eee46889bd95d7a28adf5e3cad73d24df4f111213ae91473",
+      "readableSHA256": "7781d09a184c6953a5cfaede472b563653c3a8e65c52475673dd283ad1f67f02",
+      "conversion": "UTF16 original retained; same text encoded as UTF8 for GitHub display."
+    },
+    {
+      "original": "evidence/direct-terminal-unit-20261218-181419.txt",
+      "readableCopy": "evidence/readable/direct-terminal-unit-20261218-181419.txt",
+      "originalSHA256": "8e62bca836308e28626061694c5623d355766665ab1f8ac128b8dd8670299283",
+      "readableSHA256": "bea8df5cc6a206490bb9bfef0350bd1bff4ad59f73c84a783c31315110594167",
+      "conversion": "UTF16 original retained; same text encoded as UTF8 for GitHub display."
+    }
+  ]
+}

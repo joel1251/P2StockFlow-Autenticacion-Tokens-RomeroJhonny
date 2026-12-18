@@ -1,0 +1,362 @@
+
+> stockflow-token-authentication@2.0.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: Sin cabecera Authorization la solicitud no se autentica
+ok 1 - Sin cabecera Authorization la solicitud no se autentica
+  ---
+  duration_ms: 3.7571
+  type: 'test'
+  ...
+# Subtest: Un esquema distinto de Bearer se rechaza con 401
+ok 2 - Un esquema distinto de Bearer se rechaza con 401
+  ---
+  duration_ms: 0.5025
+  type: 'test'
+  ...
+# Subtest: Un token desconocido se rechaza con 401 sin revelar los tokens válidos
+ok 3 - Un token desconocido se rechaza con 401 sin revelar los tokens válidos
+  ---
+  duration_ms: 0.5677
+  type: 'test'
+  ...
+# Subtest: Los tokens de prueba entregan la identidad y el rol esperados
+ok 4 - Los tokens de prueba entregan la identidad y el rol esperados
+  ---
+  duration_ms: 0.5083
+  type: 'test'
+  ...
+# Subtest: El rol consulta puede leer pero no mover inventario
+ok 5 - El rol consulta puede leer pero no mover inventario
+  ---
+  duration_ms: 0.8263
+  type: 'test'
+  ...
+# Subtest: El rol operador conserva los permisos de escritura
+ok 6 - El rol operador conserva los permisos de escritura
+  ---
+  duration_ms: 0.4557
+  type: 'test'
+  ...
+# Subtest: Anonymous requests and legacy static credentials cannot access either protected resource
+ok 7 - Anonymous requests and legacy static credentials cannot access either protected resource
+  ---
+  duration_ms: 413.8628
+  type: 'test'
+  ...
+# Subtest: Google callback validates nonce and PKCE, rotates the session and issues a five-minute JWT
+ok 8 - Google callback validates nonce and PKCE, rotates the session and issues a five-minute JWT
+  ---
+  duration_ms: 192.3566
+  type: 'test'
+  ...
+# Subtest: A read-only identity receives HTTP 200 for inventory and HTTP 403 for diagnostics
+not ok 9 - A read-only identity receives HTTP 200 for inventory and HTTP 403 for diagnostics
+  ---
+  duration_ms: 368.8545
+  type: 'test'
+  location: 'C:\\Users\\JR\\Documents\\Septimos Semestre\\Aplicaciones Distribuidas\\Segundo Parcial\\Task Analysis of Authentication Using Tokens\\app\\test\\authentication.test.mjs:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    500 !== 403
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 403
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/JR/Documents/Septimos%20Semestre/Aplicaciones%20Distribuidas/Segundo%20Parcial/Task%20Analysis%20of%20Authentication%20Using%20Tokens/app/test/authentication.test.mjs:109:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: JWT payload tampering, expiration, wrong issuer, wrong audience and unapproved algorithms produce HTTP 401
+ok 10 - JWT payload tampering, expiration, wrong issuer, wrong audience and unapproved algorithms produce HTTP 401
+  ---
+  duration_ms: 314.3322
+  type: 'test'
+  ...
+# Subtest: Missing CSRF cannot issue tokens or log out; logout revokes an already issued local JWT
+ok 11 - Missing CSRF cannot issue tokens or log out; logout revokes an already issued local JWT
+  ---
+  duration_ms: 181.9708
+  type: 'test'
+  ...
+# Subtest: OAuth state mismatch and callback replay are rejected
+ok 12 - OAuth state mismatch and callback replay are rejected
+  ---
+  duration_ms: 130.9027
+  type: 'test'
+  ...
+# Subtest: A Google ID token with an incorrect nonce cannot create a session
+ok 13 - A Google ID token with an incorrect nonce cannot create a session
+  ---
+  duration_ms: 174.0183
+  type: 'test'
+  ...
+# Subtest: GitHub exchanges the code with PKCE and uses its access token only for provider API calls
+ok 14 - GitHub exchanges the code with PKCE and uses its access token only for provider API calls
+  ---
+  duration_ms: 213.1177
+  type: 'test'
+  ...
+# Subtest: Auth0 trust checks accept signed RS256 access tokens and reject wrong audience, expiration and logout cutoff (test key)
+ok 15 - Auth0 trust checks accept signed RS256 access tokens and reject wrong audience, expiration and logout cutoff (test key)
+  ---
+  duration_ms: 129.0873
+  type: 'test'
+  ...
+# Subtest: Public health and static UI do not expose credentials and apply browser security headers
+ok 16 - Public health and static UI do not expose credentials and apply browser security headers
+  ---
+  duration_ms: 119.0922
+  type: 'test'
+  ...
+# Subtest: Postgres interpreta el documento JSON completo aunque contenga saltos de línea
+ok 17 - Postgres interpreta el documento JSON completo aunque contenga saltos de línea
+  ---
+  duration_ms: 2.5852
+  type: 'test'
+  ...
+# Subtest: Repositorio conserva el resultado transaccional confirmado
+ok 18 - Repositorio conserva el resultado transaccional confirmado
+  ---
+  duration_ms: 0.5786
+  type: 'test'
+  ...
+# Subtest: Un ROLLBACK se traduce al conflicto de negocio informado por PostgreSQL
+ok 19 - Un ROLLBACK se traduce al conflicto de negocio informado por PostgreSQL
+  ---
+  duration_ms: 1.767
+  type: 'test'
+  ...
+# Subtest: La caída del motor se traduce a 503 y nunca a un error genérico
+ok 20 - La caída del motor se traduce a 503 y nunca a un error genérico
+  ---
+  duration_ms: 1.3308
+  type: 'test'
+  ...
+# Subtest: Actualizar un producto inexistente produce 404 y no un error de persistencia
+ok 21 - Actualizar un producto inexistente produce 404 y no un error de persistencia
+  ---
+  duration_ms: 0.7361
+  type: 'test'
+  ...
+# Subtest: Cada excepción del dominio declara su código HTTP y su código máquina
+ok 22 - Cada excepción del dominio declara su código HTTP y su código máquina
+  ---
+  duration_ms: 3.8809
+  type: 'test'
+  ...
+# Subtest: AppError conserva status, código, mensaje, requestId y transacción
+ok 23 - AppError conserva status, código, mensaje, requestId y transacción
+  ---
+  duration_ms: 0.9589
+  type: 'test'
+  ...
+# Subtest: Una excepción inesperada produce HTTP 500 sin exponer información interna
+ok 24 - Una excepción inesperada produce HTTP 500 sin exponer información interna
+  ---
+  duration_ms: 1.1019
+  type: 'test'
+  ...
+# Subtest: El cuerpo entregado al cliente nunca contiene SQL, rutas, trazas ni credenciales
+ok 25 - El cuerpo entregado al cliente nunca contiene SQL, rutas, trazas ni credenciales
+  ---
+  duration_ms: 1.1345
+  type: 'test'
+  ...
+# Subtest: El detalle técnico viaja solo en la telemetría interna
+ok 26 - El detalle técnico viaja solo en la telemetría interna
+  ---
+  duration_ms: 1.0044
+  type: 'test'
+  ...
+# Subtest: El límite de solicitudes informa el tiempo de espera sugerido
+ok 27 - El límite de solicitudes informa el tiempo de espera sugerido
+  ---
+  duration_ms: 0.3295
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-17T13:12:32.555Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"OPEN","reason":"se alcanzó el umbral de 3 fallos","failures":3}
+# Subtest: Proxy rechaza datos inválidos antes de llegar al servicio real
+ok 28 - Proxy rechaza datos inválidos antes de llegar al servicio real
+  ---
+  duration_ms: 3.2878
+  type: 'test'
+  ...
+# Subtest: Proxy impide mover inventario entre la misma bodega
+ok 29 - Proxy impide mover inventario entre la misma bodega
+  ---
+  duration_ms: 0.6693
+  type: 'test'
+  ...
+# Subtest: Dos observadores intercambiables reciben el evento del movimiento
+ok 30 - Dos observadores intercambiables reciben el evento del movimiento
+  ---
+  duration_ms: 1.5824
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-17T13:12:32.622Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"HALF_OPEN","reason":"tiempo de espera cumplido","failures":3}
+# {"@timestamp":"2026-12-17T13:12:32.623Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"CLOSED","reason":"operación exitosa","failures":0}
+# {"@timestamp":"2026-12-17T13:12:32.625Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"OPEN","reason":"se alcanzó el umbral de 1 fallos","failures":1}
+# Subtest: Circuit Breaker rechaza sin llamar tras alcanzar el umbral y recupera con una sola prueba
+ok 31 - Circuit Breaker rechaza sin llamar tras alcanzar el umbral y recupera con una sola prueba
+  ---
+  duration_ms: 70.2032
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-17T13:12:32.673Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"HALF_OPEN","reason":"tiempo de espera cumplido","failures":1}
+# {"@timestamp":"2026-12-17T13:12:32.673Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"OPEN","reason":"se alcanzó el umbral de 1 fallos","failures":2}
+# {"@timestamp":"2026-12-17T13:12:32.704Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"dependencia.respuesta","dependency":"transporte","durationMs":29,"ticket":"T-1"}
+# Subtest: Circuit Breaker vuelve a OPEN si la prueba en HALF-OPEN falla
+ok 32 - Circuit Breaker vuelve a OPEN si la prueba en HALF-OPEN falla
+  ---
+  duration_ms: 49.5259
+  type: 'test'
+  ...
+# Subtest: Adapter traduce la respuesta válida del proveedor
+ok 33 - Adapter traduce la respuesta válida del proveedor
+  ---
+  duration_ms: 31.0743
+  type: 'test'
+  ...
+# Subtest: Adapter responde 502 cuando el proveedor devuelve un formato ilegible
+ok 34 - Adapter responde 502 cuando el proveedor devuelve un formato ilegible
+  ---
+  duration_ms: 1.1846
+  type: 'test'
+  ...
+# Subtest: Adapter responde 503 cuando el proveedor informa indisponibilidad
+ok 35 - Adapter responde 503 cuando el proveedor informa indisponibilidad
+  ---
+  duration_ms: 0.9814
+  type: 'test'
+  ...
+# Subtest: Adapter responde 504 cuando se agota el tiempo de espera
+ok 36 - Adapter responde 504 cuando se agota el tiempo de espera
+  ---
+  duration_ms: 0.9679
+  type: 'test'
+  ...
+# Subtest: Adapter informa el rechazo comercial como conflicto de negocio
+ok 37 - Adapter informa el rechazo comercial como conflicto de negocio
+  ---
+  duration_ms: 1.1549
+  type: 'test'
+  ...
+# Subtest: Se extrae el SQLSTATE informado por psql en modo verbose
+ok 38 - Se extrae el SQLSTATE informado por psql en modo verbose
+  ---
+  duration_ms: 2.9632
+  type: 'test'
+  ...
+# Subtest: Cada SQLSTATE se traduce al código HTTP que corresponde
+ok 39 - Cada SQLSTATE se traduce al código HTTP que corresponde
+  ---
+  duration_ms: 3.0306
+  type: 'test'
+  ...
+# Subtest: Las reglas de negocio de move_stock conservan su significado
+ok 40 - Las reglas de negocio de move_stock conservan su significado
+  ---
+  duration_ms: 1.2217
+  type: 'test'
+  ...
+# Subtest: Los fallos de conexión se reconocen como indisponibilidad
+ok 41 - Los fallos de conexión se reconocen como indisponibilidad
+  ---
+  duration_ms: 0.7612
+  type: 'test'
+  ...
+# Subtest: La ventana deslizante acepta el límite y rechaza la solicitud siguiente
+ok 42 - La ventana deslizante acepta el límite y rechaza la solicitud siguiente
+  ---
+  duration_ms: 4.0053
+  type: 'test'
+  ...
+# Subtest: Cada cliente tiene su propio presupuesto de solicitudes
+ok 43 - Cada cliente tiene su propio presupuesto de solicitudes
+  ---
+  duration_ms: 0.4042
+  type: 'test'
+  ...
+# Subtest: Al vencer la ventana el cliente vuelve a ser aceptado
+ok 44 - Al vencer la ventana el cliente vuelve a ser aceptado
+  ---
+  duration_ms: 0.4264
+  type: 'test'
+  ...
+# Subtest: regresion 1a: el rol consulta no puede acceder al diagnostico
+ok 45 - regresion 1a: el rol consulta no puede acceder al diagnostico
+  ---
+  duration_ms: 1.7098
+  type: 'test'
+  ...
+# Subtest: regresion 1b: el rol operador conserva el acceso al diagnostico
+ok 46 - regresion 1b: el rol operador conserva el acceso al diagnostico
+  ---
+  duration_ms: 0.1614
+  type: 'test'
+  ...
+# Subtest: regresion 1c: el evento publicado no expone trazas ni datos internos
+ok 47 - regresion 1c: el evento publicado no expone trazas ni datos internos
+  ---
+  duration_ms: 0.2896
+  type: 'test'
+  ...
+# Subtest: regresion 2a: un cuerpo JSON malformado con contrasena se registra enmascarado
+ok 48 - regresion 2a: un cuerpo JSON malformado con contrasena se registra enmascarado
+  ---
+  duration_ms: 2.5347
+  type: 'test'
+  ...
+# Subtest: regresion 2b: tokens, cabeceras y cadenas de conexion quedan enmascarados
+ok 49 - regresion 2b: tokens, cabeceras y cadenas de conexion quedan enmascarados
+  ---
+  duration_ms: 0.3881
+  type: 'test'
+  ...
+# Subtest: regresion 2c: el enmascarado tambien se aplica a cadenas anidadas
+ok 50 - regresion 2c: el enmascarado tambien se aplica a cadenas anidadas
+  ---
+  duration_ms: 0.1909
+  type: 'test'
+  ...
+# Subtest: regresion 2d: comillas sin cerrar no dejan la credencial en claro
+ok 51 - regresion 2d: comillas sin cerrar no dejan la credencial en claro
+  ---
+  duration_ms: 0.1594
+  type: 'test'
+  ...
+# Subtest: regresion 2e: el anidamiento profundo no se registra en bruto
+ok 52 - regresion 2e: el anidamiento profundo no se registra en bruto
+  ---
+  duration_ms: 0.1769
+  type: 'test'
+  ...
+# Subtest: regresion 3a: los fallos de red y de DNS se clasifican como 503, no 500
+ok 53 - regresion 3a: los fallos de red y de DNS se clasifican como 503, no 500
+  ---
+  duration_ms: 1.7522
+  type: 'test'
+  ...
+# Subtest: regresion 3b: un error real del motor sigue siendo 500 y no 503
+ok 54 - regresion 3b: un error real del motor sigue siendo 500 y no 503
+  ---
+  duration_ms: 0.521
+  type: 'test'
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 53
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3272.6389

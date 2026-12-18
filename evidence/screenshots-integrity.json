@@ -1,0 +1,364 @@
+{
+  "checkedAt": "2026-12-18T23:16:15.423113+00:00",
+  "originals": 35,
+  "selected": 34,
+  "allHashesMatch": true,
+  "allDimensionsMatch": true,
+  "allRecordedSourceCopiesMatch": true,
+  "historicalMismatch": [
+    "002: observed variant differs from prior padded checkpoint; previous/current metadata preserved; excluded"
+  ],
+  "files": [
+    {
+      "file": "001_auth0_api_delegated_access_prepared.png",
+      "manifestMatches": true,
+      "sha256": "f9a9d933b9f30871033663290ff9959a4862588b437b5bb8eeb30d840f666a15",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "002_auth0_user_delegated_access_granted.png",
+      "manifestMatches": true,
+      "sha256": "13c14d7bc83c3cf9c664d3634a61e48e6c9953aa3b1394148102e0ad6119336e",
+      "dimensions": [
+        1925,
+        1089
+      ]
+    },
+    {
+      "file": "003_google_real_login_readonly.png",
+      "manifestMatches": true,
+      "sha256": "3173b3843dae7393645497545c9ac3a1b4ee74a8b5fd08dfd63f49957e0a336b",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "004_google_logout_signed_out.png",
+      "manifestMatches": true,
+      "sha256": "ced9306a41fbac81de7b706a0745ee03a339d91b1f23bec5cef2aa4edd565499",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "005_github_callback_rejected.png",
+      "manifestMatches": true,
+      "sha256": "86d0a3ad31102a32e0005b6e4f085ddbb42b84f096eb8d2653b0d6badefb0061",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "006_auth0_real_access_token_inventory_200.png",
+      "manifestMatches": true,
+      "sha256": "2b625ad6536835f6dd584c4a0c528824190afb0a01b0e8df2eb39950f60b2b3f",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "007_auth0_logout_signed_out.png",
+      "manifestMatches": true,
+      "sha256": "c5a8a1d09479f93446a310e1016603219bd864b871143b32a19fa32a89b18f9c",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "008_github_callbacks_preserved_and_corrected.png",
+      "manifestMatches": true,
+      "sha256": "4311f8f827f1da4c3f52a1d4e623b5910d49be600f612d49186b0b423a941f62",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "009_auth0_only_web_user_delegated_access.png",
+      "manifestMatches": true,
+      "sha256": "74cf2bc33ef6003986d306e572eed133ea218d350d47b6204477ce2b3870f478",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "010_google_operator_real_jwt_200_401.png",
+      "manifestMatches": true,
+      "sha256": "cec5289494f4b1323c052e313d6a97abbeb0762a42f82ba37e847f76f8aad915",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "011_google_real_jwt_natural_expiry_401.png",
+      "manifestMatches": true,
+      "sha256": "65a499938fc46aee44edb15113127f0357da96fefa4f904772227adbf2649cf4",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "012_google_logout_same_real_token_200_to_401.png",
+      "manifestMatches": true,
+      "sha256": "b1b4981a40b90ed91add759531dab8321e34368deed5ba0130c53e7fdbfd4d6f",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "013_github_real_login_200_403_401.png",
+      "manifestMatches": true,
+      "sha256": "a6cdc93ef1389a74451eb8347e41ea60cae31f94d3205b55be2feea801c06290",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "014_github_logout_same_real_token_200_to_401.png",
+      "manifestMatches": true,
+      "sha256": "2a71543224db859adaecac1147a71bfd6081ef7d513a1af1ab2933afdef4716d",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "015_github_operator_real_jwt_200_401.png",
+      "manifestMatches": true,
+      "sha256": "9973f3c220f1005fb7416f84c1784dec4ce3bca9f13c5b2c6d1f0a443ecb9f7c",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "016_auth0_operator_real_rs256_api_200.png",
+      "manifestMatches": true,
+      "sha256": "cbae029d2a7ccd363225568fbc125427647b4a84b2eacd941e3ade2e638cfef3",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "017_auth0_logout_protected_resources_401.png",
+      "manifestMatches": true,
+      "sha256": "eadb7b95411c91368902fdda729b14d170286dd593bfde7ae9a3693e00b72134",
+      "dimensions": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "file": "018_signed_out_current_checkpoint.png",
+      "manifestMatches": true,
+      "sha256": "1c160989fd2594b82060b18e414539494fa92a6623896f38c57c479264cb1a1f",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "019_safe_configuration_and_modules.png",
+      "manifestMatches": true,
+      "sha256": "3562ee9f2522d4aed3a24837371cc9ac9bc3b850bd3d8829ba2181207d476572",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "020_automated_tests_55_actual_run.png",
+      "manifestMatches": true,
+      "sha256": "47f9c7bec631b5846d5294427ae697723d390397205be3f2c7a616ca6bf20d7f",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "021_postgresql_integration_15_actual_checks.png",
+      "manifestMatches": true,
+      "sha256": "c564f5d8f768e2761123f7f7f171a65f9251fb593620abe6e92661f086c12b22",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "022_postgresql_personalized_seven_products.png",
+      "manifestMatches": true,
+      "sha256": "791c040de4837f5665e31b61d420165d472475397c20fdd5997bebca7c8d9f84",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "023_jwt_header_payload_signature_real_session.png",
+      "manifestMatches": true,
+      "sha256": "b22777ed13429a46572b4b10c3f8094528d1898f7b3851af3d86a1b5f751e0f8",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "024_clean_delivery_independent_reproduction.png",
+      "manifestMatches": true,
+      "sha256": "17063e0c4b348f5874d74223720e807c415ac7ec9d52744c8d4d1a739f89fdd5",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "025_google_oauth_client_callback_configuration.png",
+      "manifestMatches": true,
+      "sha256": "c97167db36480ae72f2c9fb58a32cc6531947634ca9e5ad3fd69c2c19cb6a5fb",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "026_google_account_selection_new_demonstration.png",
+      "manifestMatches": true,
+      "sha256": "2fbd8fc7135c3a6bc027869c02413b9d3456bf8332e87c30a91639e30f131126",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "027_postman_protected_state_401_no_auth.png",
+      "manifestMatches": true,
+      "sha256": "37f077ec24f08923410ab35b378c7755f2194ee9717a59e34dd51c136acbd468",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "028_auth0_web_application_callback_logout.png",
+      "manifestMatches": true,
+      "sha256": "1eec78b47713bb3aa130745bce2090fa58714a036ec690579f57db5d821522e2",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "029_auth0_api_audience_rs256_configuration.png",
+      "manifestMatches": true,
+      "sha256": "bb758219da7821ada84c45ddff5f74c0c38f7a36d9b1e439f105a591661252ca",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "030_auth0_universal_login_real_flow.png",
+      "manifestMatches": true,
+      "sha256": "8796331224aef214a9ad686a9c606a09ca8b26d432e54472e24271aef9370aff",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "031_auth0_institutional_consent_pending.png",
+      "manifestMatches": true,
+      "sha256": "b9086f711ef2952b810ac98e5ac43b7c346d127575159cd96ab23621dd660405",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "032_auth0_real_return_inventory_200.png",
+      "manifestMatches": true,
+      "sha256": "c91391b8974674d20fa06153357f2791d7703d476a6bc2dda7d51d9ced849d1a",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "033_auth0_network_inventory_200_response.png",
+      "manifestMatches": true,
+      "sha256": "3e9d8cc7315642265907f0e890b05262ac012529846f588d47d78efb5edb840e",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "034_network_controlled_reader_403_response.png",
+      "manifestMatches": true,
+      "sha256": "50282cf3b966adfff402961ab0eb0b411afb09b4ea692cda397fffcb6c4835ff",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    },
+    {
+      "file": "035_powershell_direct_unit_postgres_execution.png",
+      "manifestMatches": true,
+      "sha256": "6442f55dc1c5ece633ebeb4798211b7719c11a5b9fe84d62cc04d19dbf9685c6",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sourceOriginalExists": true,
+      "sourceHashMatches": true
+    }
+  ]
+}

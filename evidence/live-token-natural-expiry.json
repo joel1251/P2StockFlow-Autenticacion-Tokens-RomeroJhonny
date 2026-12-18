@@ -1,0 +1,36 @@
+{
+  "recordedAt": "2026-12-17T14:04:46.862Z",
+  "source": "Same in-memory local JWT issued after a real Google login; browser access-check button does not renew the token.",
+  "tokenEndpointIssuedAt": "2026-12-17T13:58:48.685Z",
+  "configuredLifetimeSeconds": 300,
+  "observedBrowserTime": "2026-12-17T14:03:51.446Z",
+  "laterSuccessfulTokenIssues": 0,
+  "loginProfileStillPresent": true,
+  "requests": [
+    {
+      "timestamp": "2026-12-17T14:03:51.375Z",
+      "route": "/api/state",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.391Z",
+      "route": "/api/events",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.401Z",
+      "route": "/api/state",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.417Z",
+      "route": "/api/events",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-12-17T14:03:51.443Z",
+      "route": "/api/state",
+      "status": 401
+    }
+  ]
+}

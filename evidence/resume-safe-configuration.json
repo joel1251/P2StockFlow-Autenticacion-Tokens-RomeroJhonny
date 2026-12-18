@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-12-18T22:08:36.467Z",
+  "providers": {
+    "google": true,
+    "github": true,
+    "auth0": true
+  },
+  "privateEnvIgnored": true,
+  "operatorSubjects": 3,
+  "jwt": {
+    "algorithm": "HS256",
+    "issuer": "stockflow-local",
+    "audience": "stockflow-api",
+    "lifetimeSeconds": 300,
+    "requiredClaims": [
+      "sub",
+      "iss",
+      "aud",
+      "iat",
+      "exp",
+      "sid",
+      "jti"
+    ]
+  },
+  "auth0": {
+    "algorithm": "RS256",
+    "audience": "https://stockflow-api",
+    "clientSecretConfigured": true,
+    "jwks": "Configured issuer public-key set; exact issuer/audience validation"
+  },
+  "callbacks": [
+    [
+      "google",
+      "http://localhost:3000/auth/google/callback"
+    ],
+    [
+      "github",
+      "http://localhost:3000/auth/github/callback"
+    ],
+    [
+      "auth0",
+      "http://localhost:3000/auth/auth0/callback"
+    ]
+  ],
+  "sourceModules": [
+    "app/src/auth-server.mjs",
+    "app/src/auth/config.mjs",
+    "app/src/auth/providers.mjs",
+    "app/src/auth/tokens.mjs",
+    "app/src/identity-context.mjs",
+    "app/.env.example"
+  ]
+}

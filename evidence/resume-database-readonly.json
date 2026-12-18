@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-18T22:10:42.371Z",
+  "database": "stockflow_auth",
+  "port": 55434,
+  "counts": {
+    "products": 7,
+    "warehouses": 3,
+    "inventory": 18,
+    "orders": 5,
+    "units": 25
+  },
+  "exactRowsMatchLatestRestoredIntegration": true,
+  "products": [
+    {
+      "product_id": 1,
+      "product_name": "Laptop",
+      "sku": "SF-001",
+      "is_active": true
+    },
+    {
+      "product_id": 2,
+      "product_name": "Monitor",
+      "sku": "SF-002",
+      "is_active": true
+    },
+    {
+      "product_id": 3,
+      "product_name": "Teclado",
+      "sku": "SF-003",
+      "is_active": true
+    },
+    {
+      "product_id": 4,
+      "product_name": "Producto editado",
+      "sku": "TEST-1795272699000",
+      "is_active": false
+    },
+    {
+      "product_id": 5,
+      "product_name": "Mouse actualizado",
+      "sku": "DEMO-20261122",
+      "is_active": false
+    },
+    {
+      "product_id": 6,
+      "product_name": "Producto evidencia editado",
+      "sku": "EVIDENCIA-20261122",
+      "is_active": false
+    },
+    {
+      "product_id": 7,
+      "product_name": "Procesador Intel i9 Ultra",
+      "sku": "Componentes-Laptop",
+      "is_active": false
+    }
+  ],
+  "query": "SELECT json_build_object('products',(SELECT json_agg(p ORDER BY product_id) FROM products p),'warehouses',(SELECT json_agg(w ORDER BY warehouse_id) FROM warehouses w),'inventory',(SELECT json_agg(i ORDER BY inventory_id) FROM inventory i),'orders',(SELECT json_agg(o ORDER BY order_id) FROM orders o));"
+}

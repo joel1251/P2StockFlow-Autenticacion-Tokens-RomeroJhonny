@@ -1,0 +1,312 @@
+{
+  "reviewedAt": "2026-12-18T23:23:34.784137+00:00",
+  "scope": "Program only: source, tests, SQL, dependency lock, blank environment example, Docker and auxiliary code; required upstream license retained. No images or academic documentation.",
+  "target": "C:\\Users\\JR\\Documents\\Septimos Semestre\\Aplicaciones Distribuidas\\Segundo Parcial\\Task Analysis of Authentication Using Tokens\\delivery\\P2StockFlow-Autenticacion-Tokens-RomeroJhonny",
+  "sourceCleanDelivery": "C:\\Users\\JR\\Documents\\Septimos Semestre\\Aplicaciones Distribuidas\\Segundo Parcial\\Task Analysis of Authentication Using Tokens\\delivery\\StockFlow_Token_Authentication_Romero_Jhonny_20261218t221450788z",
+  "originalLocalCommits": [
+    "3264f03f5c683fb73bab3d3d7495608ab607f159",
+    "7f06b6d41795999b46a38f3db2b9a7fd1e43c861"
+  ],
+  "originalHistoryBlobsScanned": 122,
+  "knownPrivateValuesChecked": 7,
+  "originalHistoryFindings": [
+    {
+      "path": "git-blob:e90bd1a760112644a14e9c253fe511a0972ac264",
+      "rule": "credential_url"
+    }
+  ],
+  "originalPrivateHistoryPaths": [],
+  "publicationFiles": 56,
+  "publicationFindings": [],
+  "matchesPreviouslyReproducedApplication": true,
+  "testFixtureOnlyChange": {
+    "path": "app/test/regresion.test.mjs",
+    "reason": "Replace inherited connection-string credential literal with explicitly synthetic redaction-only fixture; assertions and application behavior unchanged.",
+    "oldSHA256": "37ec9f374fb51d6a65c4706bd5e9706939631d505be086197169f01020c7659f",
+    "newSHA256": "89dd9b55775e23d55f3b99d7c6af31812ff00d345bf46e2fda489fae4a315955"
+  },
+  "historicalSensitiveBlobPublished": false,
+  "publicationHistory": "New reviewed program-only repository; original local coursework history retained untouched.",
+  "publicationPayload": [
+    {
+      "path": ".gitignore",
+      "bytes": 270,
+      "sha256": "8bcdebb3b6cb1756d61808ca64bdd14c71f8133d509d05b3caac23047172cfb6"
+    },
+    {
+      "path": "app/.dockerignore",
+      "bytes": 66,
+      "sha256": "db608c14c282493f5d6abc06eca492f86270ec5d01dda1441c237255720b0be8"
+    },
+    {
+      "path": "app/.env.example",
+      "bytes": 1307,
+      "sha256": "65833716b32a1f0d0cbbf9166043d912caf6641fa401723df5b2b6e49be3fa43"
+    },
+    {
+      "path": "app/.gitignore",
+      "bytes": 107,
+      "sha256": "6aafc43e537957291241e3226cbaceffeb5338b41cf030e81c1f4fda7733741d"
+    },
+    {
+      "path": "app/database/01_stockflow_adaptado.sql",
+      "bytes": 3275,
+      "sha256": "97b0de7c949a55f2dba10ae4871890286ed2d6cab723d44436fc5a369ec9047c"
+    },
+    {
+      "path": "app/database/02_preserved_personalized_data.sql",
+      "bytes": 6547,
+      "sha256": "ec26d86e3da862fe1d3570f7e62f42737554c50b2e749ef306394416282a2eb1"
+    },
+    {
+      "path": "app/database/LICENSE_StockFlow.txt",
+      "bytes": 1093,
+      "sha256": "e8ba5be1b08ce0bff4c99795639dc76b03d80426322970079f1ae6a5fce2261b"
+    },
+    {
+      "path": "app/database/stockflow_database_original.sql",
+      "bytes": 37066,
+      "sha256": "2f58fd8507498982d84b13db286477a7781d70bff53205f434f70b994926eec0"
+    },
+    {
+      "path": "app/docker-compose.yml",
+      "bytes": 1682,
+      "sha256": "8651f9fbd7d7eb342a59b61380daa1787a97fb7944901d0a4dce0d4eba0cff82"
+    },
+    {
+      "path": "app/Dockerfile",
+      "bytes": 542,
+      "sha256": "af75ad5ef4590a8dc708a0233cff16863160987fc1e15bfa8d622759565eaaec"
+    },
+    {
+      "path": "app/package-lock.json",
+      "bytes": 96377,
+      "sha256": "cf1ae71d7366ef9910a9d58cec055e96c28c96600fa771b00ce9d7f9d2d24225"
+    },
+    {
+      "path": "app/package.json",
+      "bytes": 1446,
+      "sha256": "c74fbfe971ecbe219f687854c704c515f598389cb1f24010ddaf2f872b155e7b"
+    },
+    {
+      "path": "app/postman/StockFlow-Errores.postman_collection.json",
+      "bytes": 62419,
+      "sha256": "e8839f755b4fa0042d639796412799b96d1a20cba76433cc052fd99f4fe1507d"
+    },
+    {
+      "path": "app/public/index.html",
+      "bytes": 3701,
+      "sha256": "1fd9381f35da67cbed9798a1e3f6ee650d0c25226c60c02307f36471f4b2b754"
+    },
+    {
+      "path": "app/public/stockflow.css",
+      "bytes": 2026,
+      "sha256": "c0b87b7a8eb2b81bce861df4d408efd39de84ff153e9b45e552a6ebfbe868dca"
+    },
+    {
+      "path": "app/public/stockflow.js",
+      "bytes": 10284,
+      "sha256": "cd6fdba4c8cf4a42f274b256119c9d87c7567f92ee583b5e4f31ea49097a8f67"
+    },
+    {
+      "path": "app/public/token-inspection.js",
+      "bytes": 3039,
+      "sha256": "90f842eacf2024dc839de1e9a7070ef3e907399698ae935401ec7f0ae26b5834"
+    },
+    {
+      "path": "app/scripts/continuar-docker.ps1",
+      "bytes": 3212,
+      "sha256": "a7f395f413b519d61b7243528f955e061daedf4b12ca4a5143e8496ef68fa935"
+    },
+    {
+      "path": "app/scripts/enviar-logs-elasticsearch.mjs",
+      "bytes": 3337,
+      "sha256": "356a8c90096cb612f777c6cafd83956dc05f1f18a64be4027bedc3a5fde6987c"
+    },
+    {
+      "path": "app/scripts/preparar-entrega.ps1",
+      "bytes": 1647,
+      "sha256": "01d0462996605837849868d3f74b7aad9e41dfa971a910bd75cbf16d928f7aa6"
+    },
+    {
+      "path": "app/scripts/restaurar-estado.mjs",
+      "bytes": 1705,
+      "sha256": "b3905b0643715152dec069fcfbc96baa150a8d36a081420d32f67f66d72b4074"
+    },
+    {
+      "path": "app/scripts/verificar-docker.ps1",
+      "bytes": 2901,
+      "sha256": "e29258c0cf79c03d6d7ba8159cb2b759df80c8ec421910ab413281448d041ab6"
+    },
+    {
+      "path": "app/scripts/verificar-errores.ps1",
+      "bytes": 1247,
+      "sha256": "93bbbc7b15c90a002537a8f877dd928d5b57aaa3bbc3b410ac771e22d8ab4365"
+    },
+    {
+      "path": "app/scripts/verificar-http.mjs",
+      "bytes": 8767,
+      "sha256": "1038901116af8e63a4a4f6272c4d9ed67a475afd0ce284c08d35c313de1c0ccb"
+    },
+    {
+      "path": "app/scripts/verificar-orden-postman.mjs",
+      "bytes": 3310,
+      "sha256": "065a4aecedd58977617223d2535903b5e9f0ba74ccc59635d258aa6f495115e1"
+    },
+    {
+      "path": "app/scripts/verificar-postgres.mjs",
+      "bytes": 8971,
+      "sha256": "51ca91379bd0bbcdcf062da6a8238dd44dc2edd64f8953e5106b68f2fe56b748"
+    },
+    {
+      "path": "app/scripts/verificar-trazabilidad.mjs",
+      "bytes": 6417,
+      "sha256": "57a0614ae70e2ef0320ff773f28ebef48e345a8d0e679412580b47b40d93f6b8"
+    },
+    {
+      "path": "app/scripts/verify-durability.mjs",
+      "bytes": 837,
+      "sha256": "0666478ebae5af3e4157f4cc2aa87175d39b2c14f89c7b11a1359560e6c0e603"
+    },
+    {
+      "path": "app/scripts/verify-errors.mjs",
+      "bytes": 3072,
+      "sha256": "9f56bb8f4b51b2448e9e760b091b9066e7aeea8264409d88864e818b6a2f3f4d"
+    },
+    {
+      "path": "app/scripts/verify.mjs",
+      "bytes": 4981,
+      "sha256": "ebf2a1cff3f4e541c962704f81286d93a4b7b6b28aae1ff45a2ab60a3a370161"
+    },
+    {
+      "path": "app/src/auth/config.mjs",
+      "bytes": 1857,
+      "sha256": "9fb48a1dbaa868467811ff6af76979bf091df75a3bcc622145fd0dddbe656281"
+    },
+    {
+      "path": "app/src/auth/providers.mjs",
+      "bytes": 4620,
+      "sha256": "1761d48ab1856016425ecab2afe7a533f763cfd8d5b74d0e52a47cd25ca5f7f6"
+    },
+    {
+      "path": "app/src/auth/security.mjs",
+      "bytes": 1172,
+      "sha256": "ce4d9528bce4fe3174dc678efcbe4611f66cc297fd9a49d52b998bb732e3c3d1"
+    },
+    {
+      "path": "app/src/auth/tokens.mjs",
+      "bytes": 3075,
+      "sha256": "8267c6bd3944ce86d3c403dcc0c7acad88daed6993a1dc11468133c618994d99"
+    },
+    {
+      "path": "app/src/auth-server.mjs",
+      "bytes": 7729,
+      "sha256": "6c2f42223f2e64e713f0ef8ca2142ec00a53f163608d5154e6de2ea74244e218"
+    },
+    {
+      "path": "app/src/auth.mjs",
+      "bytes": 2501,
+      "sha256": "8bf7a1a457bfe5e9a13977b0894f3b0cabb8cb2b6854a4c6ee845badca1d81d8"
+    },
+    {
+      "path": "app/src/db.mjs",
+      "bytes": 7449,
+      "sha256": "bcfff8ddf6dc4f11fc35b846d886d1006ce3b8690f7679e717d97aa48c611b45"
+    },
+    {
+      "path": "app/src/diagnostico.mjs",
+      "bytes": 642,
+      "sha256": "6d6b4204688bca42302398ec55185ed53a2368b92a36e10f1a6abc92f53e5c5a"
+    },
+    {
+      "path": "app/src/errors.mjs",
+      "bytes": 5769,
+      "sha256": "492f36fd0872107f9038c60d442b39e2c95f625223ce782ad95f13fa99dd5eee"
+    },
+    {
+      "path": "app/src/external.mjs",
+      "bytes": 2982,
+      "sha256": "122ebca6fa182f61775531cd42134fef95b69f86a5fd079b74501e9088183bb1"
+    },
+    {
+      "path": "app/src/identity-context.mjs",
+      "bytes": 134,
+      "sha256": "24e2196fecacce67cc2feaa2228fd7e3506eb0b2dfc086213f348e76eae83a99"
+    },
+    {
+      "path": "app/src/logger.mjs",
+      "bytes": 5771,
+      "sha256": "76f73b61c236bc3541c963d28ad3fc2d7b90089249bef3136aa4f71d58924b07"
+    },
+    {
+      "path": "app/src/patterns.mjs",
+      "bytes": 7225,
+      "sha256": "1448db599e3e617be5f6c2c13ddf630cd785066a1e4a2339af2b3438a5f6d09b"
+    },
+    {
+      "path": "app/src/pgerrors.mjs",
+      "bytes": 5473,
+      "sha256": "da884ce53f8accbeddcef7dbacac5d410b4ba87981581abf352f293669ecb8a8"
+    },
+    {
+      "path": "app/src/ratelimit.mjs",
+      "bytes": 1584,
+      "sha256": "ef2c2f85610f6f70be39e06e16d927624ec86bfd4998b558ce96e23cc5d8ac3d"
+    },
+    {
+      "path": "app/src/server.mjs",
+      "bytes": 10723,
+      "sha256": "95fc13ad33dea11a03e7d36f6883987931697707b871976f700e2587eb84e438"
+    },
+    {
+      "path": "app/src/service.mjs",
+      "bytes": 1145,
+      "sha256": "4f9b5601becfe5ed96b906608d19ede5d8aec13d531d82ac16dc9b4081b8bf30"
+    },
+    {
+      "path": "app/test/auth.test.mjs",
+      "bytes": 2054,
+      "sha256": "d0973aa3c992553492ee5df904e836a6d5b87b4f1ce203d7f1ead14d8d6543df"
+    },
+    {
+      "path": "app/test/authentication.test.mjs",
+      "bytes": 11948,
+      "sha256": "c66895ba399d78e1e8fb5a1d0106121a369041f6ed29acafc1128562e9609cee"
+    },
+    {
+      "path": "app/test/db.test.mjs",
+      "bytes": 2847,
+      "sha256": "d873a3de8aa1dce8a034843f9b36286533f9de6391cf5f8aaa6ae8ff2c560d10"
+    },
+    {
+      "path": "app/test/errors.test.mjs",
+      "bytes": 3670,
+      "sha256": "8f152f2a48154282fd8d628d51309a8321ccb055b71263ba253aafa1ad400ffc"
+    },
+    {
+      "path": "app/test/patterns.test.mjs",
+      "bytes": 5645,
+      "sha256": "215286cf38d82210464ad50094de597ca104134f301c2ee0c28231d66c9203ed"
+    },
+    {
+      "path": "app/test/pgerrors.test.mjs",
+      "bytes": 3137,
+      "sha256": "ef59c36afcfcf4ae7a6227b4c1da86ee0118c68be935a2557000790145392227"
+    },
+    {
+      "path": "app/test/postgres.integration.mjs",
+      "bytes": 13341,
+      "sha256": "b966456c508104099e674ed509ec66e366d4de8bff8ef2ec0671e9f8c5d192e2"
+    },
+    {
+      "path": "app/test/ratelimit.test.mjs",
+      "bytes": 1278,
+      "sha256": "fbccfa162988595564cce56e5e74a1c598cbcfb0432628ee55fe00e0de3665f6"
+    },
+    {
+      "path": "app/test/regresion.test.mjs",
+      "bytes": 6174,
+      "sha256": "89dd9b55775e23d55f3b99d7c6af31812ff00d345bf46e2fda489fae4a315955"
+    }
+  ]
+}

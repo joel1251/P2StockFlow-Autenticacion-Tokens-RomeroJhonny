@@ -1,0 +1,432 @@
+
+> stockflow-token-authentication@2.0.0 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: Sin cabecera Authorization la solicitud no se autentica
+ok 1 - Sin cabecera Authorization la solicitud no se autentica
+  ---
+  duration_ms: 3.0061
+  type: 'test'
+  ...
+# Subtest: Un esquema distinto de Bearer se rechaza con 401
+ok 2 - Un esquema distinto de Bearer se rechaza con 401
+  ---
+  duration_ms: 1.1557
+  type: 'test'
+  ...
+# Subtest: Un token desconocido se rechaza con 401 sin revelar los tokens v├ílidos
+ok 3 - Un token desconocido se rechaza con 401 sin revelar los tokens v├ílidos
+  ---
+  duration_ms: 1.5748
+  type: 'test'
+  ...
+# Subtest: Los tokens de prueba entregan la identidad y el rol esperados
+ok 4 - Los tokens de prueba entregan la identidad y el rol esperados
+  ---
+  duration_ms: 2.095
+  type: 'test'
+  ...
+# Subtest: El rol consulta puede leer pero no mover inventario
+ok 5 - El rol consulta puede leer pero no mover inventario
+  ---
+  duration_ms: 0.7265
+  type: 'test'
+  ...
+# Subtest: El rol operador conserva los permisos de escritura
+ok 6 - El rol operador conserva los permisos de escritura
+  ---
+  duration_ms: 0.3573
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:23.813Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"57d37013-b4dd-4299-a3f3-732a89d2b265","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:23.821Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"57d37013-b4dd-4299-a3f3-732a89d2b265","method":"GET","route":"/api/state","statusCode":401,"durationMs":12,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:23.832Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"5afde0c5-e56d-48f7-aa48-dab00395fe19","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:23.836Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"5afde0c5-e56d-48f7-aa48-dab00395fe19","method":"GET","route":"/api/state","statusCode":401,"durationMs":6,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:23.838Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"318a477f-036f-4387-85e8-4c7731831b04","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:23.841Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"318a477f-036f-4387-85e8-4c7731831b04","method":"GET","route":"/api/state","statusCode":401,"durationMs":4,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:23.842Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"cf758914-f1d9-434a-b7a7-e3752e24e7ed","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:23.844Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"cf758914-f1d9-434a-b7a7-e3752e24e7ed","method":"GET","route":"/api/events","statusCode":401,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:23.846Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"ca857ecd-4415-49b6-a9f3-077109ae5aed","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:23.848Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"ca857ecd-4415-49b6-a9f3-077109ae5aed","method":"GET","route":"/api/events","statusCode":401,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:23.850Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"6139b192-5f42-44d4-837d-b37cdca736a6","statusCode":401,"errorName":"Error","errorCode":null}
+# Subtest: Anonymous requests and legacy static credentials cannot access either protected resource
+ok 7 - Anonymous requests and legacy static credentials cannot access either protected resource
+  ---
+  duration_ms: 283.0814
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:24.015Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"ad3a6d4e-529e-4369-8902-51503d74e19d","method":"GET","route":"/auth/google/login","statusCode":302,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.023Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"5075fb4b-fc0e-4f6e-9dfe-dabe8ad02c86","method":"GET","route":"/auth/google/callback","statusCode":302,"durationMs":4,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.028Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"b5b2a558-aa46-4e27-adb4-2db8efcd0557","method":"GET","route":"/api/me","statusCode":200,"durationMs":4,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.048Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"aa79b767-22c6-4122-a18c-3275d60f3bd8","method":"POST","route":"/api/token","statusCode":200,"durationMs":15,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.056Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"732ab8f3-1b0e-4e40-aef9-25e1cfb2afec","method":"GET","route":"/api/state","statusCode":200,"durationMs":5,"subject":"google:123"}
+# Subtest: Google callback validates nonce and PKCE, rotates the session and issues a five-minute JWT
+ok 8 - Google callback validates nonce and PKCE, rotates the session and issues a five-minute JWT
+  ---
+  duration_ms: 205.674
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:24.151Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"28ac90e1-8868-4254-bd3a-ceeaf0615017","method":"GET","route":"/auth/google/login","statusCode":302,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.155Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"f97c6e2d-849b-47a3-af8a-0df950cef488","method":"GET","route":"/auth/google/callback","statusCode":302,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.161Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"cf3bc2a9-407c-4274-b71e-b726469bed90","method":"GET","route":"/api/me","statusCode":200,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.164Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"9c5e6e6d-0fd7-4912-a772-b5376d0d6d3a","method":"POST","route":"/api/token","statusCode":200,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.169Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"92cc3d46-e30b-40f9-890a-ddab81bd0038","method":"GET","route":"/api/state","statusCode":200,"durationMs":3,"subject":"google:123"}
+# Subtest: A read-only identity receives HTTP 200 for inventory and HTTP 403 for diagnostics
+ok 9 - A read-only identity receives HTTP 200 for inventory and HTTP 403 for diagnostics
+  ---
+  duration_ms: 113.1347
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:24.414Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"d760305c-2bf1-4a2f-9c20-03fb1f714173","method":"GET","route":"/auth/google/login","statusCode":302,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.419Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"73d8fbe9-5d07-4596-8192-667389802b50","method":"GET","route":"/auth/google/callback","statusCode":302,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.422Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"a119ebf9-6042-479a-a34c-bd54329ee547","method":"GET","route":"/api/me","statusCode":200,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.426Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"886d5011-fd5e-4702-a8cf-6d772165815c","method":"POST","route":"/api/token","statusCode":200,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.434Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"5687dffb-22fd-438c-8f1c-09e3b6c994bb","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:24.436Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"5687dffb-22fd-438c-8f1c-09e3b6c994bb","method":"GET","route":"/api/state","statusCode":401,"durationMs":4,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.442Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"04f59192-514d-4359-aebd-2040ebeae202","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:24.443Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"04f59192-514d-4359-aebd-2040ebeae202","method":"GET","route":"/api/state","statusCode":401,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.445Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"16990a5c-268a-4f7f-97d4-fb900f7e3f58","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:24.446Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"16990a5c-268a-4f7f-97d4-fb900f7e3f58","method":"GET","route":"/api/state","statusCode":401,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.449Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"89a6593d-d1f9-4d3f-a21e-c98b1aef6cdc","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:24.452Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"89a6593d-d1f9-4d3f-a21e-c98b1aef6cdc","method":"GET","route":"/api/state","statusCode":401,"durationMs":5,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.454Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"c269922e-0e16-4d93-a11f-556657cfc99c","statusCode":401,"errorName":"Error","errorCode":null}
+# Subtest: JWT payload tampering, expiration, wrong issuer, wrong audience and unapproved algorithms produce HTTP 401
+ok 10 - JWT payload tampering, expiration, wrong issuer, wrong audience and unapproved algorithms produce HTTP 401
+  ---
+  duration_ms: 283.8927
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:24.916Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"89df478d-b3da-4b68-b883-c6c344ccfde9","method":"GET","route":"/auth/google/login","statusCode":302,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.921Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"e33c18c1-c435-472e-8101-772ab5a7bdf8","method":"GET","route":"/auth/google/callback","statusCode":302,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.923Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"b43e4fea-aab3-4188-a0d9-cd16f691aacb","method":"GET","route":"/api/me","statusCode":200,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.925Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"f28c5e56-6367-421f-b5e8-13d596501599","method":"POST","route":"/api/token","statusCode":200,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.927Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"31e68442-230c-4ac2-b059-0bdeab1de25c","statusCode":403,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:24.928Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"31e68442-230c-4ac2-b059-0bdeab1de25c","method":"POST","route":"/api/token","statusCode":403,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.929Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"0be5bf0d-a71d-4274-903b-1a45e3cbcfc6","statusCode":403,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:24.931Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"0be5bf0d-a71d-4274-903b-1a45e3cbcfc6","method":"POST","route":"/auth/logout","statusCode":403,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.933Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"10b874f8-ed1f-4d30-abbc-a10d3a278bea","method":"POST","route":"/auth/logout","statusCode":302,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.938Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"5d556470-ca0d-4958-b0c4-ef815f612536","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:24.940Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"5d556470-ca0d-4958-b0c4-ef815f612536","method":"GET","route":"/api/state","statusCode":401,"durationMs":6,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.942Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"940a844c-ba8f-4625-9a03-d83a1fa124d1","method":"GET","route":"/api/me","statusCode":200,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:24.944Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"165848a6-f9a7-4349-87a5-7b9007c77d8f","statusCode":401,"errorName":"Error","errorCode":null}
+# Subtest: Missing CSRF cannot issue tokens or log out; logout revokes an already issued local JWT
+ok 11 - Missing CSRF cannot issue tokens or log out; logout revokes an already issued local JWT
+  ---
+  duration_ms: 489.1914
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:25.213Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"1bf987b3-5cc8-4f3c-93f1-e346a32c2308","method":"GET","route":"/auth/google/login","statusCode":302,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.216Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"c32e01dd-da97-43a9-bbf0-04c11cc06dab","statusCode":400,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:25.218Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"c32e01dd-da97-43a9-bbf0-04c11cc06dab","method":"GET","route":"/auth/google/callback","statusCode":400,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.219Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"3262ebcd-2f11-4892-9c18-287708d1fc99","statusCode":400,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:25.221Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"3262ebcd-2f11-4892-9c18-287708d1fc99","method":"GET","route":"/auth/google/callback","statusCode":400,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.224Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"b70b6d89-3a55-46f8-a388-96a90d9790e9","method":"GET","route":"/auth/google/login","statusCode":302,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.230Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"2dc8680a-19c9-492b-a3dc-f40a252baad1","method":"GET","route":"/auth/google/callback","statusCode":302,"durationMs":5,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.234Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"adebefcc-1cb8-4f9c-ad1b-e5fb6c8ff198","method":"GET","route":"/api/me","statusCode":200,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.239Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"cb3b0d7a-785c-4258-8849-d9a81f8ee00b","method":"POST","route":"/api/token","statusCode":200,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.241Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"47bce3ef-dba5-4a2a-adca-7e5544bb4ac9","statusCode":400,"errorName":"Error","errorCode":null}
+# Subtest: OAuth state mismatch and callback replay are rejected
+ok 12 - OAuth state mismatch and callback replay are rejected
+  ---
+  duration_ms: 298.1251
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:25.392Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"6efcb73a-41ab-4c84-a7e7-e62c917f557b","method":"GET","route":"/auth/google/login","statusCode":302,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.394Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"d7a64d47-0f0d-49e0-b37c-d5e32fbed818","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:25.395Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"d7a64d47-0f0d-49e0-b37c-d5e32fbed818","method":"GET","route":"/auth/google/callback","statusCode":401,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.397Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"5de7f1f3-b2c7-4d43-a28c-39a0a3bc67b3","method":"GET","route":"/api/me","statusCode":200,"durationMs":2,"subject":null}
+# Subtest: A Google ID token with an incorrect nonce cannot create a session
+ok 13 - A Google ID token with an incorrect nonce cannot create a session
+  ---
+  duration_ms: 154.6911
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:25.533Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"83d39ac0-0839-48fa-8148-1046a8d587d6","method":"GET","route":"/auth/github/login","statusCode":302,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.540Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"361500a9-35bd-441e-8a4e-0f7c00ed7825","method":"GET","route":"/auth/github/callback","statusCode":302,"durationMs":4,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.542Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"92b3eede-2987-43a6-8c1f-a67739399831","method":"GET","route":"/api/me","statusCode":200,"durationMs":1,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.545Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"2aa8e32a-b9c4-429d-b23d-ba8b9780e5ee","method":"POST","route":"/api/token","statusCode":200,"durationMs":1,"subject":null}
+# Subtest: GitHub exchanges the code with PKCE and uses its access token only for provider API calls
+ok 14 - GitHub exchanges the code with PKCE and uses its access token only for provider API calls
+  ---
+  duration_ms: 148.538
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:25.797Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"f16011fc-d731-40d2-913f-578c50558f80","method":"GET","route":"/api/state","statusCode":200,"durationMs":2,"subject":"auth0|789"}
+# {"@timestamp":"2026-12-18T22:52:25.801Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"aa136980-9132-4f95-b642-25c3131f0f52","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:25.802Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"aa136980-9132-4f95-b642-25c3131f0f52","method":"GET","route":"/api/state","statusCode":401,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.805Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"d9151fd9-4377-4776-af8b-50f892575b35","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:25.806Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"d9151fd9-4377-4776-af8b-50f892575b35","method":"GET","route":"/api/state","statusCode":401,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.808Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"720e0b52-0370-4f77-8828-d25af1c7f89f","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:25.809Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"720e0b52-0370-4f77-8828-d25af1c7f89f","method":"GET","route":"/api/state","statusCode":401,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.812Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"7c3a6454-9a14-4de7-a4db-eb2770d44d1c","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:25.813Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"7c3a6454-9a14-4de7-a4db-eb2770d44d1c","method":"GET","route":"/api/state","statusCode":401,"durationMs":2,"subject":null}
+# Subtest: Auth0 trust checks accept signed RS256 access tokens and reject wrong audience, expiration and logout cutoff (test key)
+ok 15 - Auth0 trust checks accept signed RS256 access tokens and reject wrong audience, expiration and logout cutoff (test key)
+  ---
+  duration_ms: 267.3379
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:25.958Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"343b6f2b-6ceb-4098-b0c4-72c3ff64f9c6","method":"GET","route":"/","statusCode":200,"durationMs":5,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:25.964Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"7b05cc49-47fd-4804-8c92-ce4ff8572de2","method":"GET","route":"/health","statusCode":200,"durationMs":2,"subject":null}
+# Subtest: Public health and static UI do not expose credentials and apply browser security headers
+ok 16 - Public health and static UI do not expose credentials and apply browser security headers
+  ---
+  duration_ms: 151.4056
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:26.003Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"df579c6a-058a-4d01-9ab0-75b717fc5552","method":"GET","route":"/health","statusCode":200,"durationMs":3,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:26.006Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"f19f35bc-9b17-47fb-aa6d-bc8b4be6def8","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:26.007Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"f19f35bc-9b17-47fb-aa6d-bc8b4be6def8","method":"GET","route":"/api/auth0/state","statusCode":401,"durationMs":2,"subject":null}
+# {"@timestamp":"2026-12-18T22:52:26.008Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"authentication.rejected","requestId":"7c4984b1-01a5-4639-bee6-8a5f7ced4cac","statusCode":401,"errorName":"Error","errorCode":null}
+# {"@timestamp":"2026-12-18T22:52:26.009Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"authentication.http","requestId":"7c4984b1-01a5-4639-bee6-8a5f7ced4cac","method":"GET","route":"/api/state","statusCode":401,"durationMs":1,"subject":null}
+# Subtest: The configured Auth0 SDK mounts successfully without granting anonymous inventory access
+ok 17 - The configured Auth0 SDK mounts successfully without granting anonymous inventory access
+  ---
+  duration_ms: 44.0716
+  type: 'test'
+  ...
+# Subtest: Postgres interpreta el documento JSON completo aunque contenga saltos de l├¡nea
+ok 18 - Postgres interpreta el documento JSON completo aunque contenga saltos de l├¡nea
+  ---
+  duration_ms: 3.8532
+  type: 'test'
+  ...
+# Subtest: Repositorio conserva el resultado transaccional confirmado
+ok 19 - Repositorio conserva el resultado transaccional confirmado
+  ---
+  duration_ms: 0.7398
+  type: 'test'
+  ...
+# Subtest: Un ROLLBACK se traduce al conflicto de negocio informado por PostgreSQL
+ok 20 - Un ROLLBACK se traduce al conflicto de negocio informado por PostgreSQL
+  ---
+  duration_ms: 3.7904
+  type: 'test'
+  ...
+# Subtest: La ca├¡da del motor se traduce a 503 y nunca a un error gen├®rico
+ok 21 - La ca├¡da del motor se traduce a 503 y nunca a un error gen├®rico
+  ---
+  duration_ms: 1.732
+  type: 'test'
+  ...
+# Subtest: Actualizar un producto inexistente produce 404 y no un error de persistencia
+ok 22 - Actualizar un producto inexistente produce 404 y no un error de persistencia
+  ---
+  duration_ms: 4.4569
+  type: 'test'
+  ...
+# Subtest: Cada excepci├│n del dominio declara su c├│digo HTTP y su c├│digo m├íquina
+ok 23 - Cada excepci├│n del dominio declara su c├│digo HTTP y su c├│digo m├íquina
+  ---
+  duration_ms: 4.9446
+  type: 'test'
+  ...
+# Subtest: AppError conserva status, c├│digo, mensaje, requestId y transacci├│n
+ok 24 - AppError conserva status, c├│digo, mensaje, requestId y transacci├│n
+  ---
+  duration_ms: 1.019
+  type: 'test'
+  ...
+# Subtest: Una excepci├│n inesperada produce HTTP 500 sin exponer informaci├│n interna
+ok 25 - Una excepci├│n inesperada produce HTTP 500 sin exponer informaci├│n interna
+  ---
+  duration_ms: 0.4727
+  type: 'test'
+  ...
+# Subtest: El cuerpo entregado al cliente nunca contiene SQL, rutas, trazas ni credenciales
+ok 26 - El cuerpo entregado al cliente nunca contiene SQL, rutas, trazas ni credenciales
+  ---
+  duration_ms: 0.9703
+  type: 'test'
+  ...
+# Subtest: El detalle t├®cnico viaja solo en la telemetr├¡a interna
+ok 27 - El detalle t├®cnico viaja solo en la telemetr├¡a interna
+  ---
+  duration_ms: 1.8972
+  type: 'test'
+  ...
+# Subtest: El l├¡mite de solicitudes informa el tiempo de espera sugerido
+ok 28 - El l├¡mite de solicitudes informa el tiempo de espera sugerido
+  ---
+  duration_ms: 0.4127
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:22.803Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"OPEN","reason":"se alcanz├│ el umbral de 3 fallos","failures":3}
+# Subtest: Proxy rechaza datos inv├ílidos antes de llegar al servicio real
+ok 29 - Proxy rechaza datos inv├ílidos antes de llegar al servicio real
+  ---
+  duration_ms: 2.8585
+  type: 'test'
+  ...
+# Subtest: Proxy impide mover inventario entre la misma bodega
+ok 30 - Proxy impide mover inventario entre la misma bodega
+  ---
+  duration_ms: 0.3935
+  type: 'test'
+  ...
+# Subtest: Dos observadores intercambiables reciben el evento del movimiento
+ok 31 - Dos observadores intercambiables reciben el evento del movimiento
+  ---
+  duration_ms: 1.583
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:22.881Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"HALF_OPEN","reason":"tiempo de espera cumplido","failures":3}
+# {"@timestamp":"2026-12-18T22:52:22.882Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"CLOSED","reason":"operaci├│n exitosa","failures":0}
+# {"@timestamp":"2026-12-18T22:52:22.882Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"OPEN","reason":"se alcanz├│ el umbral de 1 fallos","failures":1}
+# Subtest: Circuit Breaker rechaza sin llamar tras alcanzar el umbral y recupera con una sola prueba
+ok 32 - Circuit Breaker rechaza sin llamar tras alcanzar el umbral y recupera con una sola prueba
+  ---
+  duration_ms: 80.478
+  type: 'test'
+  ...
+# {"@timestamp":"2026-12-18T22:52:22.930Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"HALF_OPEN","reason":"tiempo de espera cumplido","failures":1}
+# {"@timestamp":"2026-12-18T22:52:22.930Z","level":"WARN","service":"stockflow-lab","environment":"laboratorio","event":"circuito.transicion","circuit":"transporte","state":"OPEN","reason":"se alcanz├│ el umbral de 1 fallos","failures":2}
+# {"@timestamp":"2026-12-18T22:52:22.968Z","level":"INFO","service":"stockflow-lab","environment":"laboratorio","event":"dependencia.respuesta","dependency":"transporte","durationMs":36,"ticket":"T-1"}
+# Subtest: Circuit Breaker vuelve a OPEN si la prueba en HALF-OPEN falla
+ok 33 - Circuit Breaker vuelve a OPEN si la prueba en HALF-OPEN falla
+  ---
+  duration_ms: 48.7037
+  type: 'test'
+  ...
+# Subtest: Adapter traduce la respuesta v├ílida del proveedor
+ok 34 - Adapter traduce la respuesta v├ílida del proveedor
+  ---
+  duration_ms: 38.0952
+  type: 'test'
+  ...
+# Subtest: Adapter responde 502 cuando el proveedor devuelve un formato ilegible
+ok 35 - Adapter responde 502 cuando el proveedor devuelve un formato ilegible
+  ---
+  duration_ms: 1.644
+  type: 'test'
+  ...
+# Subtest: Adapter responde 503 cuando el proveedor informa indisponibilidad
+ok 36 - Adapter responde 503 cuando el proveedor informa indisponibilidad
+  ---
+  duration_ms: 2.1578
+  type: 'test'
+  ...
+# Subtest: Adapter responde 504 cuando se agota el tiempo de espera
+ok 37 - Adapter responde 504 cuando se agota el tiempo de espera
+  ---
+  duration_ms: 1.4033
+  type: 'test'
+  ...
+# Subtest: Adapter informa el rechazo comercial como conflicto de negocio
+ok 38 - Adapter informa el rechazo comercial como conflicto de negocio
+  ---
+  duration_ms: 1.821
+  type: 'test'
+  ...
+# Subtest: Se extrae el SQLSTATE informado por psql en modo verbose
+ok 39 - Se extrae el SQLSTATE informado por psql en modo verbose
+  ---
+  duration_ms: 2.8761
+  type: 'test'
+  ...
+# Subtest: Cada SQLSTATE se traduce al c├│digo HTTP que corresponde
+ok 40 - Cada SQLSTATE se traduce al c├│digo HTTP que corresponde
+  ---
+  duration_ms: 3.4407
+  type: 'test'
+  ...
+# Subtest: Las reglas de negocio de move_stock conservan su significado
+ok 41 - Las reglas de negocio de move_stock conservan su significado
+  ---
+  duration_ms: 1.3568
+  type: 'test'
+  ...
+# Subtest: Los fallos de conexi├│n se reconocen como indisponibilidad
+ok 42 - Los fallos de conexi├│n se reconocen como indisponibilidad
+  ---
+  duration_ms: 0.9277
+  type: 'test'
+  ...
+# Subtest: La ventana deslizante acepta el l├¡mite y rechaza la solicitud siguiente
+ok 43 - La ventana deslizante acepta el l├¡mite y rechaza la solicitud siguiente
+  ---
+  duration_ms: 5.0241
+  type: 'test'
+  ...
+# Subtest: Cada cliente tiene su propio presupuesto de solicitudes
+ok 44 - Cada cliente tiene su propio presupuesto de solicitudes
+  ---
+  duration_ms: 0.5924
+  type: 'test'
+  ...
+# Subtest: Al vencer la ventana el cliente vuelve a ser aceptado
+ok 45 - Al vencer la ventana el cliente vuelve a ser aceptado
+  ---
+  duration_ms: 0.3457
+  type: 'test'
+  ...
+# Subtest: regresion 1a: el rol consulta no puede acceder al diagnostico
+ok 46 - regresion 1a: el rol consulta no puede acceder al diagnostico
+  ---
+  duration_ms: 2.5883
+  type: 'test'
+  ...
+# Subtest: regresion 1b: el rol operador conserva el acceso al diagnostico
+ok 47 - regresion 1b: el rol operador conserva el acceso al diagnostico
+  ---
+  duration_ms: 0.1907
+  type: 'test'
+  ...
+# Subtest: regresion 1c: el evento publicado no expone trazas ni datos internos
+ok 48 - regresion 1c: el evento publicado no expone trazas ni datos internos
+  ---
+  duration_ms: 0.3303
+  type: 'test'
+  ...
+# Subtest: regresion 2a: un cuerpo JSON malformado con contrasena se registra enmascarado
+ok 49 - regresion 2a: un cuerpo JSON malformado con contrasena se registra enmascarado
+  ---
+  duration_ms: 1.5144
+  type: 'test'
+  ...
+# Subtest: regresion 2b: tokens, cabeceras y cadenas de conexion quedan enmascarados
+ok 50 - regresion 2b: tokens, cabeceras y cadenas de conexion quedan enmascarados
+  ---
+  duration_ms: 1.503
+  type: 'test'
+  ...
+# Subtest: regresion 2c: el enmascarado tambien se aplica a cadenas anidadas
+ok 51 - regresion 2c: el enmascarado tambien se aplica a cadenas anidadas
+  ---
+  duration_ms: 0.2566
+  type: 'test'
+  ...
+# Subtest: regresion 2d: comillas sin cerrar no dejan la credencial en claro
+ok 52 - regresion 2d: comillas sin cerrar no dejan la credencial en claro
+  ---
+  duration_ms: 0.2308
+  type: 'test'
+  ...
+# Subtest: regresion 2e: el anidamiento profundo no se registra en bruto
+ok 53 - regresion 2e: el anidamiento profundo no se registra en bruto
+  ---
+  duration_ms: 0.2151
+  type: 'test'
+  ...
+# Subtest: regresion 3a: los fallos de red y de DNS se clasifican como 503, no 500
+ok 54 - regresion 3a: los fallos de red y de DNS se clasifican como 503, no 500
+  ---
+  duration_ms: 2.3853
+  type: 'test'
+  ...
+# Subtest: regresion 3b: un error real del motor sigue siendo 500 y no 503
+ok 55 - regresion 3b: un error real del motor sigue siendo 500 y no 503
+  ---
+  duration_ms: 1.2473
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3515.7512

@@ -1,0 +1,11 @@
+{
+  "executedAt": "2026-12-18T23:24:07.191524+00:00",
+  "command": "npm test",
+  "directory": "C:\\Users\\JR\\Documents\\Septimos Semestre\\Aplicaciones Distribuidas\\Segundo Parcial\\Task Analysis of Authentication Using Tokens\\delivery\\P2StockFlow-Autenticacion-Tokens-RomeroJhonny\\app",
+  "exitCode": 0,
+  "passed": 55,
+  "failed": 0,
+  "rawOutput": "publication-program-unit-tests.txt",
+  "providers": "Controlled tests, not new cloud-provider logins",
+  "scope": "Program-only publication copy; one inherited redaction credential literal replaced with a synthetic fixture."
+}

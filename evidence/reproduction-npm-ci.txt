@@ -1,0 +1,5 @@
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 185 packages, and audited 186 packages in 1m
+
+found 0 vulnerabilities

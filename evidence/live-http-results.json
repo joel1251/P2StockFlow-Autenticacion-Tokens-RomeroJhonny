@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-17T13:50:38.146Z",
+  "requests": [
+    {
+      "timestamp": "2026-12-17T13:44:33.922Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:44:33.975Z",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "google:115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:49:55.009Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:49:55.069Z",
+      "method": "GET",
+      "route": "/api/events",
+      "status": 403,
+      "subject": "google-oauth2|115409736693618585337"
+    },
+    {
+      "timestamp": "2026-12-17T13:50:08.610Z",
+      "method": "GET",
+      "route": "/api/state",
+      "status": 200,
+      "subject": "google-oauth2|115409736693618585337"
+    }
+  ]
+}
