@@ -1,0 +1,31 @@
+{
+  "reviewedAt": "2026-12-18T23:55:58.640761+00:00",
+  "baseCommit": "aa6fb0087f6aa09c1669e10f7b7aba232b923638",
+  "trackedFilesBeforeReviewRecord": 184,
+  "textAndHistoryBlobsScanned": 154,
+  "pngBlobsChecked": 35,
+  "privateAndLegacyValuesChecked": 8,
+  "secretFindings": [],
+  "privatePaths": [],
+  "originalPNGs": 35,
+  "allOriginalPngHashesAndDimensionsMatch": true,
+  "allPngCopiesByteIdenticalToLocalOriginals": true,
+  "originalManifestUnchanged": true,
+  "ocrImageFindings": [],
+  "markdownLinksChecked": 355,
+  "brokenMarkdownLinks": [],
+  "appTreeBefore": "e5497a5433c4d72ce4719912ad1f0cc71b9c3c4b",
+  "appTreeAfter": "cad17a2d0011c20afebd18fd130126f18711ebb3",
+  "runtimeUiSqlPackagesPreservedExactly": true,
+  "testOnlyCorrection": [
+    "app/test/errors.test.mjs"
+  ],
+  "latestUnitTests": "55/55 passed after test-fixture correction",
+  "historicalLegacyLiteral": [
+    {
+      "blob": "697048956da1b210380ca3a373572dc228a52d30",
+      "classification": "Inherited redaction-test literal already in initial public history; removed in current tree; history preserved."
+    }
+  ],
+  "reportGenerated": false
+}

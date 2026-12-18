@@ -22,7 +22,7 @@ This helper intentionally omits images from its source-only verification package
 
 ## Publication and privacy
 
-The same repository preserves the original program-only commit and adds README, documentation, auxiliary scripts and original evidence in a subsequent normal commit. Existing application files remain unchanged by that addition. The old local coursework history was inspected but not pushed; an inherited redaction-test connection literal had already been replaced with synthetic fixture data in the initial public program.
+The same repository preserves the original program-only commit and adds README, documentation, auxiliary scripts and original evidence in a subsequent normal commit. Runtime, UI, SQL and package files remain unchanged; a second inherited redaction-test literal was sanitized and55/55 tests passed again. The old local coursework history was inspected but not pushed; an inherited redaction-test connection literal had already been replaced with synthetic fixture data in the initial public program.
 
 Private .env, credentials, complete tokens, cookies, node_modules, .local files, execution runtime, physical PostgreSQL data and binary backups are excluded. A blank .env.example is included for configuration. Local runtime paths mentioned in historical records are provenance, not missing files that should be uploaded.
 

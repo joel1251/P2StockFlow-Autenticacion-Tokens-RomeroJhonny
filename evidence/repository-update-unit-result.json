@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-18T23:55:28.738018+00:00",
+  "command": "npm.cmd test | Select-Object -Last10",
+  "passed": 55,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "durationMs": 3640.3526,
+  "scope": "Repeat after replacing a second inherited redaction-test password literal in app/test/errors.test.mjs with an explicit synthetic fixture. Runtime/SQL/UI/package files unchanged.",
+  "providerAuthentication": "Controlled tests; no real provider login repeated.",
+  "databaseChecks": "Existing15/15 retained; not rerun."
+}

@@ -47,7 +47,7 @@ test('El cuerpo entregado al cliente nunca contiene SQL, rutas, trazas ni creden
   const peligrosos = [
     'SELECT * FROM products WHERE sku = \'SF-001\'',
     'postgresql://stockflow:clave@127.0.0.1:55433/stockflow',
-    'password=lab_08c90b93cf4f45bf',
+    'password=REDACTION_FIXTURE_ONLY_NOT_A_PASSWORD',
     'C:\\Users\\JR\\proyecto\\src\\db.mjs',
     'at move (file:///app/src/db.mjs:118:11)'
   ];
