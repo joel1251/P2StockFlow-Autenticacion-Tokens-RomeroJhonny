@@ -1,0 +1,1506 @@
+{
+  "info": {
+    "name": "StockFlow · Gestión de errores en servicios",
+    "description": "Laboratorio de gestion de errores en servicios. Los diez codigos HTTP exigidos se provocan con solicitudes reales que atraviesan validacion, autenticacion, autorizacion, limitacion de solicitudes, PostgreSQL y dependencias externas. Todas las credenciales son de prueba y de uso local.\n\nORDEN DE EJECUCION: la coleccion esta ordenada para ejecutarse de arriba hacia abajo en el Collection Runner sin interferencias. Las solicitudes \"Laboratorio · dependencia en modo ...\" fijan el estado de la dependencia simulada antes de cada escenario; el escenario del Circuit Breaker provoca por si mismo los fallos consecutivos que necesita; y el escenario 429 va al final porque agota deliberadamente la ventana de escrituras. Si se ejecuta un escenario de escritura de forma aislada despues del 429, hay que esperar a que venza la ventana (RATE_LIMIT_WINDOW_MS, 10 s por defecto). Requiere LAB_FAULTS=on en el entorno local.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 · Laboratorio · dependencia en modo ok",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lab/dependency?mode=ok",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lab",
+            "dependency"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "ok"
+            }
+          ]
+        },
+        "description": "Preparacion: deja la dependencia simulada en estado correcto antes de la secuencia. Solo disponible con LAB_FAULTS=on en el entorno local de pruebas."
+      }
+    },
+    {
+      "name": "02 · 400 Bad Request · datos inválidos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 400;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error VALIDATION_ERROR', function () { pm.expect(cuerpo.code).to.eql('VALIDATION_ERROR'); });",
+              "pm.test('Se informan los campos rechazados', function () { pm.expect(cuerpo.details.errores).to.be.an('array').that.is.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "El Proxy de validacion rechaza tipos y rangos incorrectos antes de llegar al servicio y a PostgreSQL.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": \"uno\", \"source\": 1, \"destination\": 1, \"quantity\": -3, \"actor\": \"x\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03 · 400 Bad Request · cuerpo JSON malformado con contraseña",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 400;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error MALFORMED_JSON', function () { pm.expect(cuerpo.code).to.eql('MALFORMED_JSON'); });",
+              "pm.test('La respuesta no refleja el cuerpo recibido', function () {",
+              "  pm.expect(pm.response.text()).to.not.include('s3cr3t0-de-prueba');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "Regresion: un cuerpo JSON invalido que contiene una contrasena se rechaza con MALFORMED_JSON. La respuesta no refleja el cuerpo recibido y en los registros la contrasena aparece enmascarada.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 1, \"source\": 1, \"destination\": 2, \"quantity\": 1, \"password\": \"s3cr3t0-de-prueba\"",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "04 · 401 Unauthorized · sin credencial",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 401;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error UNAUTHENTICATED', function () { pm.expect(cuerpo.code).to.eql('UNAUTHENTICATED'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/state",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "state"
+          ]
+        },
+        "description": "Solicitud sin cabecera Authorization: la capa de autenticacion la rechaza."
+      }
+    },
+    {
+      "name": "05 · 403 Forbidden · rol sin permiso",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 403;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error FORBIDDEN', function () { pm.expect(cuerpo.code).to.eql('FORBIDDEN'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenConsulta}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "Token de prueba con rol consulta: tiene inventario:leer pero no inventario:mover.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 1, \"source\": 1, \"destination\": 2, \"quantity\": 1, \"actor\": \"Postman laboratorio\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "06 · 403 Forbidden · diagnóstico restringido al rol operador",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 403;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error FORBIDDEN', function () { pm.expect(cuerpo.code).to.eql('FORBIDDEN'); });",
+              "pm.test('Codigo de error FORBIDDEN', function () { pm.expect(cuerpo.code).to.eql('FORBIDDEN'); });",
+              "pm.test('No se devuelve ningun evento de diagnostico', function () {",
+              "  pm.expect(cuerpo).to.not.have.property('events');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenConsulta}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/events",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events"
+          ]
+        },
+        "description": "Regresion: /api/events exige el permiso diagnostico:leer, que el rol consulta no posee. Con el rol operador la respuesta solo contiene campos de correlacion y contrato, sin trazas ni datos internos."
+      }
+    },
+    {
+      "name": "07 · 404 Not Found · producto inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 404;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error NOT_FOUND', function () { pm.expect(cuerpo.code).to.eql('NOT_FOUND'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/products/987654",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            "987654"
+          ]
+        },
+        "description": "La consulta real a PostgreSQL no devuelve filas para ese identificador."
+      }
+    },
+    {
+      "name": "08 · 409 Conflict · stock insuficiente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 409;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error STOCK_CONFLICT', function () { pm.expect(cuerpo.code).to.eql('STOCK_CONFLICT'); });",
+              "pm.test('La transaccion se revierte', function () { pm.expect(cuerpo.transaction).to.eql('ROLLBACK'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "move_stock() levanta la excepcion de negocio y la transaccion revierte con ROLLBACK.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 2, \"source\": 2, \"destination\": 1, \"quantity\": 9, \"actor\": \"Postman laboratorio\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "09 · 409 Conflict · restricción UNIQUE de PostgreSQL",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 409;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error DUPLICATE_RESOURCE', function () { pm.expect(cuerpo.code).to.eql('DUPLICATE_RESOURCE'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        },
+        "description": "Violacion real de products_sku_key (SQLSTATE 23505) traducida a conflicto de negocio.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Laptop duplicada\", \"sku\": \"SF-001\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10 · 500 Internal Server Error · defecto no previsto",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 500;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error INTERNAL_ERROR', function () { pm.expect(cuerpo.code).to.eql('INTERNAL_ERROR'); });",
+              "pm.test('El mensaje es genérico', function () { pm.expect(cuerpo.message).to.eql('Ocurrió un error inesperado al procesar la solicitud.'); pm.expect(cuerpo.details).to.be.undefined; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lab/unexpected",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lab",
+            "unexpected"
+          ]
+        },
+        "description": "Se invoca un metodo inexistente dentro del servicio: el manejador central responde sin revelar detalles."
+      }
+    },
+    {
+      "name": "11 · 200 OK · operación normal de StockFlow",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('La transaccion se confirma', function () { pm.expect(cuerpo.transaction).to.eql('COMMIT'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "Con la dependencia disponible el movimiento se confirma en PostgreSQL.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 1, \"source\": 1, \"destination\": 2, \"quantity\": 1, \"actor\": \"Postman laboratorio\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12 · 200 OK · estado del inventario",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/state",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "state"
+          ]
+        },
+        "description": "Lectura del estado real de productos, bodegas, inventario y pedidos."
+      }
+    },
+    {
+      "name": "13 · 200 OK · salud del servicio",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        },
+        "description": "Verifica la conectividad real con PostgreSQL; responde 503 DATABASE_UNAVAILABLE si el motor esta detenido."
+      }
+    },
+    {
+      "name": "14 · Laboratorio · dependencia en modo invalid",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lab/dependency?mode=invalid",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lab",
+            "dependency"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "invalid"
+            }
+          ]
+        },
+        "description": "Prepara el escenario 502: la dependencia devolvera una respuesta ilegible. Solo disponible con LAB_FAULTS=on en el entorno local de pruebas."
+      }
+    },
+    {
+      "name": "15 · 502 Bad Gateway · respuesta ilegible de la dependencia",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 502;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error BAD_DEPENDENCY_RESPONSE', function () { pm.expect(cuerpo.code).to.eql('BAD_DEPENDENCY_RESPONSE'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "Requiere ejecutar antes 'Laboratorio · dependencia en modo invalid'. El Adapter no puede interpretar la respuesta del transportista.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 1, \"source\": 1, \"destination\": 2, \"quantity\": 1, \"actor\": \"Postman laboratorio\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "16 · Laboratorio · dependencia en modo slow",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lab/dependency?mode=slow",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lab",
+            "dependency"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "slow"
+            }
+          ]
+        },
+        "description": "Prepara el escenario 504: la dependencia excedera el tiempo de espera. Solo disponible con LAB_FAULTS=on en el entorno local de pruebas."
+      }
+    },
+    {
+      "name": "17 · 504 Gateway Timeout · dependencia lenta",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 504;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error DEPENDENCY_TIMEOUT', function () { pm.expect(cuerpo.code).to.eql('DEPENDENCY_TIMEOUT'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "Requiere ejecutar antes 'Laboratorio · dependencia en modo slow'.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 1, \"source\": 1, \"destination\": 2, \"quantity\": 1, \"actor\": \"Postman laboratorio\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "18 · Laboratorio · dependencia en modo ok",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lab/dependency?mode=ok",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lab",
+            "dependency"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "ok"
+            }
+          ]
+        },
+        "description": "Restablece la dependencia y reinicia el contador de fallos del Circuit Breaker. Preparacion: deja la dependencia simulada en estado correcto antes de la secuencia. Solo disponible con LAB_FAULTS=on en el entorno local de pruebas."
+      }
+    },
+    {
+      "name": "19 · 200 OK · dependencia recuperada",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('La transaccion se confirma', function () { pm.expect(cuerpo.transaction).to.eql('COMMIT'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "Con la dependencia en modo ok el movimiento se confirma. Este exito reinicia el contador de fallos consecutivos del Circuit Breaker antes de la secuencia de caida.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 1, \"source\": 1, \"destination\": 2, \"quantity\": 1, \"actor\": \"Postman laboratorio\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "20 · Laboratorio · dependencia en modo down",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lab/dependency?mode=down",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lab",
+            "dependency"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "down"
+            }
+          ]
+        },
+        "description": "Prepara los escenarios 503: la dependencia dejara de responder. Solo disponible con LAB_FAULTS=on en el entorno local de pruebas."
+      }
+    },
+    {
+      "name": "21 · 503 Service Unavailable · dependencia caída",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 503;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error DEPENDENCY_UNAVAILABLE', function () { pm.expect(cuerpo.code).to.eql('DEPENDENCY_UNAVAILABLE'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "Requiere ejecutar antes 'Laboratorio · dependencia en modo down'.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 1, \"source\": 1, \"destination\": 2, \"quantity\": 1, \"actor\": \"Postman laboratorio\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "22 · 503 Service Unavailable · Circuit Breaker abierto",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// El Circuit Breaker se abre tras tres fallos consecutivos. Este guion provoca",
+              "// los dos fallos que faltan para que la solicitud de este escenario encuentre",
+              "// el circuito ya abierto, sin depender del orden de ejecucion anterior.",
+              "const peticion = {",
+              "  url: pm.environment.get('baseUrl') + '/api/move',",
+              "  method: 'POST',",
+              "  header: {",
+              "    'Authorization': 'Bearer ' + pm.environment.get('tokenOperador'),",
+              "    'Content-Type': 'application/json'",
+              "  },",
+              "  body: { mode: 'raw', raw: JSON.stringify({ product: 1, source: 1, destination: 2, quantity: 1, actor: 'Postman circuito' }) }",
+              "};",
+              "function fallar(restantes, listo) {",
+              "  if (restantes === 0) { listo(); return; }",
+              "  pm.sendRequest(peticion, function () { fallar(restantes - 1, listo); });",
+              "}",
+              "fallar(2, function () { console.log('Fallos previos provocados; el circuito debe estar abierto.'); });"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 503;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error CIRCUIT_OPEN', function () { pm.expect(cuerpo.code).to.eql('CIRCUIT_OPEN'); });",
+              "pm.test('El circuito quedo abierto', function () { pm.expect(cuerpo.circuit.state).to.eql('OPEN'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/move",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "move"
+          ]
+        },
+        "description": "La dependencia esta en modo down. El guion previo provoca los fallos consecutivos que faltan y esta solicitud encuentra el circuito abierto: el Adapter ya no se invoca.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\": 1, \"source\": 1, \"destination\": 2, \"quantity\": 1, \"actor\": \"Postman laboratorio\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "23 · Laboratorio · dependencia en modo ok",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 200;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/lab/dependency?mode=ok",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "lab",
+            "dependency"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "ok"
+            }
+          ]
+        },
+        "description": "Cierre: deja la dependencia en modo ok. El Circuit Breaker vuelve a CLOSED tras unos segundos. Solo disponible con LAB_FAULTS=on en el entorno local de pruebas."
+      }
+    },
+    {
+      "name": "24 · 429 Too Many Requests · límite de solicitudes",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const esperado = 429;",
+              "pm.test('Codigo HTTP ' + esperado, function () { pm.response.to.have.status(esperado); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El contrato de respuesta es uniforme', function () {",
+              "  pm.expect(cuerpo).to.have.property('requestId').that.is.a('string');",
+              "  if (esperado >= 400) {",
+              "    pm.expect(cuerpo.status).to.eql(esperado);",
+              "    pm.expect(cuerpo).to.have.property('code').that.is.a('string');",
+              "    pm.expect(cuerpo).to.have.property('message').that.is.a('string');",
+              "  }",
+              "});",
+              "pm.test('La cabecera X-Request-Id acompana la respuesta', function () {",
+              "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(cuerpo.requestId);",
+              "});",
+              "pm.test('No se expone informacion interna', function () {",
+              "  const texto = pm.response.text();",
+              "  pm.expect(texto).to.not.match(/select |insert into|postgres(ql)?:\\/\\/|password|sqlstate|at [A-Za-z]+ \\(|[A-Za-z]:\\\\\\\\Users/i);",
+              "});",
+              "pm.collectionVariables.set('ultimoRequestId', cuerpo.requestId);",
+              "pm.test('Codigo de error RATE_LIMIT_EXCEEDED', function () { pm.expect(cuerpo.code).to.eql('RATE_LIMIT_EXCEEDED'); });",
+              "pm.test('Se informa el tiempo de espera', function () { pm.expect(cuerpo.retryAfterSeconds).to.be.a('number'); pm.expect(pm.response.headers.get('Retry-After')).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{tokenOperador}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        },
+        "description": "Ejecutar esta solicitud repetidamente (Send varias veces o con el Collection Runner) hasta superar el limite por ventana.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Carga de prueba\", \"sku\": \"RL-{{$timestamp}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "ultimoRequestId",
+      "value": ""
+    }
+  ]
+}

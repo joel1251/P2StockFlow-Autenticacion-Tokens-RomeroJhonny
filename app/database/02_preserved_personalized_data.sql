@@ -1,0 +1,43 @@
+-- Restore the verified personalized snapshot into a NEW, isolated database only.
+-- Original backup: 6 products, 3 warehouses, 18 inventory rows, 5 orders.
+BEGIN;
+TRUNCATE orders, inventory, products, warehouses RESTART IDENTITY CASCADE;
+INSERT INTO products (product_id, product_name, sku, is_active) OVERRIDING SYSTEM VALUE VALUES (1, 'Laptop', 'SF-001', TRUE);
+INSERT INTO products (product_id, product_name, sku, is_active) OVERRIDING SYSTEM VALUE VALUES (2, 'Monitor', 'SF-002', TRUE);
+INSERT INTO products (product_id, product_name, sku, is_active) OVERRIDING SYSTEM VALUE VALUES (3, 'Teclado', 'SF-003', TRUE);
+INSERT INTO products (product_id, product_name, sku, is_active) OVERRIDING SYSTEM VALUE VALUES (4, 'Producto editado', 'TEST-1795272699000', FALSE);
+INSERT INTO products (product_id, product_name, sku, is_active) OVERRIDING SYSTEM VALUE VALUES (5, 'Mouse actualizado', 'DEMO-20261122', FALSE);
+INSERT INTO products (product_id, product_name, sku, is_active) OVERRIDING SYSTEM VALUE VALUES (6, 'Producto evidencia editado', 'EVIDENCIA-20261122', FALSE);
+INSERT INTO warehouses (warehouse_id, warehouse_name, city) OVERRIDING SYSTEM VALUE VALUES (1, 'Bodega Central', 'Santo Domingo');
+INSERT INTO warehouses (warehouse_id, warehouse_name, city) OVERRIDING SYSTEM VALUE VALUES (2, 'Bodega Norte', 'Quito');
+INSERT INTO warehouses (warehouse_id, warehouse_name, city) OVERRIDING SYSTEM VALUE VALUES (3, 'Bodega Sur', 'Guayaquil');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (1, 1, 1, 9, '2026-11-22T13:42:53.553353+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (2, 1, 2, 3, '2026-11-22T13:42:53.553353+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (3, 1, 3, 0, '2026-11-21T14:42:27.884311+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (4, 2, 1, 1, '2026-11-22T13:44:23.861891+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (5, 2, 2, 0, '2026-11-22T13:44:23.861891+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (6, 2, 3, 0, '2026-11-21T14:42:27.884311+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (7, 3, 1, 8, '2026-11-21T14:42:27.884311+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (8, 3, 2, 3, '2026-11-21T14:42:27.884311+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (9, 3, 3, 1, '2026-11-21T14:42:27.884311+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (10, 4, 1, 0, '2026-11-21T14:51:39.415664+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (11, 4, 2, 0, '2026-11-21T14:51:39.415664+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (12, 4, 3, 0, '2026-11-21T14:51:39.415664+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (13, 5, 1, 0, '2026-11-22T13:41:39.542483+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (14, 5, 2, 0, '2026-11-22T13:41:39.542483+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (15, 5, 3, 0, '2026-11-22T13:41:39.542483+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (16, 6, 1, 0, '2026-11-22T13:42:33.481545+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (17, 6, 2, 0, '2026-11-22T13:42:33.481545+00:00');
+INSERT INTO inventory (inventory_id, product_id, warehouse_id, quantity_in_stock, last_updated) OVERRIDING SYSTEM VALUE VALUES (18, 6, 3, 0, '2026-11-22T13:42:33.481545+00:00');
+INSERT INTO orders (order_id, product_id, source_id, destination_id, quantity, actor, order_date, order_status) OVERRIDING SYSTEM VALUE VALUES (10, 2, 2, 1, 1, 'Cliente B', '2026-11-22T13:44:23.861891+00:00', 'CONFIRMADO');
+INSERT INTO orders (order_id, product_id, source_id, destination_id, quantity, actor, order_date, order_status) OVERRIDING SYSTEM VALUE VALUES (8, 1, 1, 2, 1, 'Jhonny Romero', '2026-11-22T13:42:53.553353+00:00', 'CONFIRMADO');
+INSERT INTO orders (order_id, product_id, source_id, destination_id, quantity, actor, order_date, order_status) OVERRIDING SYSTEM VALUE VALUES (4, 1, 2, 1, 1, 'Jhonny Romero', '2026-11-21T14:51:47.320452+00:00', 'CONFIRMADO');
+INSERT INTO orders (order_id, product_id, source_id, destination_id, quantity, actor, order_date, order_status) OVERRIDING SYSTEM VALUE VALUES (3, 2, 1, 2, 1, 'Cliente A', '2026-11-21T14:51:41.435497+00:00', 'CONFIRMADO');
+INSERT INTO orders (order_id, product_id, source_id, destination_id, quantity, actor, order_date, order_status) OVERRIDING SYSTEM VALUE VALUES (1, 1, 1, 2, 1, 'Jhonny Romero', '2026-11-21T14:51:40.232134+00:00', 'CONFIRMADO');
+-- Later documented CRUD state: report pages 17-18. This row is reconstructed from evidence, not claimed as part of the original backup.
+INSERT INTO products(product_id,product_name,sku,is_active) OVERRIDING SYSTEM VALUE VALUES (7,'Procesador Intel i9 Ultra','Componentes-Laptop',FALSE);
+SELECT setval(pg_get_serial_sequence('products','product_id'),(SELECT MAX(product_id) FROM products),true);
+SELECT setval(pg_get_serial_sequence('warehouses','warehouse_id'),(SELECT MAX(warehouse_id) FROM warehouses),true);
+SELECT setval(pg_get_serial_sequence('inventory','inventory_id'),(SELECT MAX(inventory_id) FROM inventory),true);
+SELECT setval(pg_get_serial_sequence('orders','order_id'),(SELECT MAX(order_id) FROM orders),true);
+COMMIT;

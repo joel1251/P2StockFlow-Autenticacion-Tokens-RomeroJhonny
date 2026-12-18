@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.log
+pgdata*/
+database/*.backup
+*.zip
+*.pdf
+.env.*
+!.env.example
+resultados/
+informe/
+

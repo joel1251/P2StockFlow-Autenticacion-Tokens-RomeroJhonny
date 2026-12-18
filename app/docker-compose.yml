@@ -1,0 +1,57 @@
+# Separate volume and loopback-only publication; earlier lab volumes are untouched.
+name: stockflow-authentication
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: stockflow_auth
+      POSTGRES_USER: stockflow
+      POSTGRES_PASSWORD: ${PGPASSWORD:?Set PGPASSWORD in the private .env file}
+    volumes:
+      - authdata:/var/lib/postgresql
+      - ./database/01_stockflow_adaptado.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/02_preserved_personalized_data.sql:/docker-entrypoint-initdb.d/02_personalized.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockflow -d stockflow_auth"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  external:
+    build: .
+    command: ["node", "src/external.mjs"]
+    environment:
+      BIND_HOST: 0.0.0.0
+      TRANSPORT_PORT: "4301"
+      LAB_FAULTS: ${LAB_FAULTS:-off}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:4301/status"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    env_file: .env
+    environment:
+      BIND_HOST: 0.0.0.0
+      PORT: "3000"
+      BASE_URL: http://localhost:3000
+      PSQL: psql
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: stockflow_auth
+      PGUSER: stockflow
+      TRANSPORT_URL: http://external:4301
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      external:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+volumes:
+  authdata:
