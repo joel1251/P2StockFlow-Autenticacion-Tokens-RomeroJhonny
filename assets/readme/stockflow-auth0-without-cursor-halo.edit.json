@@ -1,0 +1,22 @@
+{
+  "editedAt": "2026-12-19T00:03:03.257171+00:00",
+  "purpose": "README presentation only; not original execution evidence",
+  "source": "../../evidence/screenshots/032_auth0_real_return_inventory_200.png",
+  "sourceSHA256": "c91391b8974674d20fa06153357f2791d7703d476a6bc2dda7d51d9ced849d1a",
+  "asset": "stockflow-auth0-without-cursor-halo.png",
+  "assetSHA256": "5ecfa2184651a8efeabfd8a5ec80c8a146477e7821a985a0124973e87645bccc",
+  "width": 1920,
+  "height": 1080,
+  "edit": "Remove blue cursor highlight; preserve the neutral cursor and all pixels outside its local region.",
+  "method": "Localized deterministic inverse-color cleanup with System.Drawing; background highlight estimated from nearby white pixels.",
+  "changeBoundsInclusive": [
+    380,
+    390,
+    610,
+    610
+  ],
+  "changedPixels": 22147,
+  "changedPixelsOutsideBounds": 0,
+  "all35OriginalCapturesAndManifestPreserved": true,
+  "aiAssistance": "An initial built-in image edit was rejected because it changed unrelated details; its output was not used. The original capture was retouched locally without regenerating profile/text/data."
+}

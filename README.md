@@ -8,9 +8,9 @@ StockFlow extends the existing inventory application with Google OAuth/OIDC, Git
 
 [Installation](#installation) · [Private configuration](#private-configuration) · [Run](#run) · [Tests](#tests) · [Recorded results](#recorded-results) · [Evidence gallery](evidence/screenshots/README.md) · [Limitations](#limitations)
 
-![Real institutional Auth0 login and protected inventory HTTP 200](evidence/screenshots/032_auth0_real_return_inventory_200.png)
+![StockFlow Auth0 presentation copy without the blue cursor highlight](assets/readme/stockflow-auth0-without-cursor-halo.png)
 
-*Actual institutional identity authenticated through Auth0; the server-held Auth0 API token returned inventory HTTP 200. This is a recorded live-provider demonstration, not a seeded test identity.*
+*Presentation copy of the real Auth0 demonstration, with the blue cursor highlight removed. The [unedited original capture032](evidence/screenshots/032_auth0_real_return_inventory_200.png) remains in the evidence gallery and manifest.*
 
 ## Implemented functionality
 
